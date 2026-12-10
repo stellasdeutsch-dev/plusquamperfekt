@@ -30,14 +30,21 @@
 :root{
   color-scheme: light;
   --paper:#EFE6D2; --paper-2:#E5D7BA; --card:#F8F2E4; --manila:#D9BE87; --manila-2:#C9A86A;
-  --ink:#1C1814; --ink-2:#3D342A; --mute:#7A6C5A; --sepia:#7B5B3A; --sepia-2:#A88A63;
+  --ink:#1C1814; --ink-2:#3D342A; --mute:#62564A; --sepia:#7B5B3A; --sepia-2:#A88A63;
   --red:#B42318; --red-2:#D44A3C; --ok:#3E6B3F; --line:rgba(28,24,20,.22); --drawer:#2B231C;
+  --sh-1:0 1px 2px rgba(28,24,20,.14),0 8px 18px -8px rgba(28,24,20,.32);
+  --sh-2:0 2px 4px rgba(28,24,20,.14),0 16px 30px -12px rgba(28,24,20,.4);
+  --sh-3:0 2px 6px rgba(28,24,20,.18),0 26px 50px -20px rgba(28,24,20,.5);
+  --m-in:150ms; --m-out:120ms; --ease:cubic-bezier(.2,.8,.2,1); --ease-enter:cubic-bezier(.22,1,.36,1);
   --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
   --f-text:"Literata",Georgia,"Times New Roman",serif;
   --gut:16px;
 }
 @media (min-width:760px){:root{--gut:32px}}
 *{box-sizing:border-box}
+::selection{background:var(--ink);color:var(--paper)}
+html{scrollbar-color:var(--sepia) var(--paper-2);accent-color:var(--red);caret-color:var(--red)}
+.conj,.vcount,.qn,.num b,.price .amount,.hh{font-variant-numeric:tabular-nums}
 html{scroll-behavior:smooth}
 body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--f-text);-webkit-font-smoothing:antialiased}
 main{overflow-x:clip;position:relative}
@@ -55,7 +62,7 @@ section{position:relative;z-index:1;padding-block:56px;scroll-margin-top:60px}
 @media (min-width:760px){section{padding-block:84px}}
 
 /* type */
-.h{font:700 clamp(26px,6.8vw,58px)/1.08 var(--f-mono);letter-spacing:-.035em;margin:0;text-transform:none;text-wrap:balance;overflow-wrap:break-word;max-width:22ch}
+.h{font:600 clamp(26px,6.8vw,58px)/1.08 var(--f-mono);letter-spacing:-.035em;margin:0;text-transform:none;text-wrap:balance;overflow-wrap:break-word;max-width:22ch}
 .h .wd{display:inline-block}
 .h.s{font-size:clamp(24px,6vw,44px)}
 .rd{display:inline-block;background:var(--ink);color:var(--paper);padding:0 .18em;transform:rotate(-1deg)}
@@ -74,17 +81,18 @@ a.tag{transition:background .2s,color .2s,border-color .2s}
 a.tag:hover{background:var(--red);border-color:var(--red);color:#fff}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border-radius:4px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);font:700 15px/1 var(--f-mono);letter-spacing:-.01em;cursor:pointer;transition:translate .2s,box-shadow .2s,background .2s,color .2s}
-.btn:hover{translate:-2px -2px;box-shadow:5px 5px 0 var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border-radius:4px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);font:700 15px/1 var(--f-mono);letter-spacing:-.01em;cursor:pointer;transition:translate var(--m-out) var(--ease),scale 90ms,box-shadow var(--m-out),background var(--m-out),color var(--m-out)}
+.btn:hover{translate:0 -1px;box-shadow:var(--sh-2);transition-duration:var(--m-in)}
+.btn:active{translate:0 1px;scale:.985;transition-duration:90ms}
 .btn.red{background:var(--red);border-color:var(--red)}
-.btn.red:hover{box-shadow:5px 5px 0 var(--ink)}
+.btn.red:hover{box-shadow:var(--sh-2)}
 .btn.ghost{background:transparent;color:var(--ink)}
 .btn.ghost:hover{background:var(--ink);color:var(--paper)}
 .btn.big{min-height:58px;font-size:17px;padding:0 28px}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 
 .say{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);flex:none;vertical-align:middle;transition:scale .15s,background .15s,color .15s}
-.say:hover{scale:1.1;background:var(--ink);color:var(--paper)}
+.say:hover{scale:1.06;background:var(--ink);color:var(--paper)}
 .say svg{width:14px;height:14px}
 .say.on{background:var(--red);border-color:var(--red);color:#fff;animation:pulse .6s ease infinite alternate}
 @keyframes pulse{to{scale:1.15}}
@@ -105,24 +113,30 @@ a.tag:hover{background:var(--red);border-color:var(--red);color:#fff}
 
 /* HERO */
 .hero{padding-top:30px;padding-bottom:30px}
-.folder{position:relative;background:var(--manila);border:2px solid var(--ink);border-radius:4px 10px 10px 10px;padding:58px 18px 26px;margin-top:22px;box-shadow:8px 8px 0 var(--ink)}
+.folder{position:relative;background:var(--manila);border:2px solid var(--ink);border-radius:4px 10px 10px 10px;padding:58px 18px 26px;margin-top:22px;box-shadow:var(--sh-3)}
 .folder::before{content:"";position:absolute;left:-2px;top:-24px;width:44%;height:26px;background:var(--manila);border:2px solid var(--ink);border-bottom:0;border-radius:10px 10px 0 0}
 .folder .sheet{position:absolute;inset:14px 12px auto auto;width:62%;height:40px;background:var(--card);border:1.5px solid var(--ink);transform:rotate(2deg) translateY(-34px);z-index:-1}
 .clip{position:absolute;right:20%;top:-30px;width:26px;height:64px;z-index:3}
 .clip path{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round}
-.title{position:relative;z-index:2;font:700 clamp(30px,8.9vw,112px)/1 var(--f-mono);letter-spacing:-.045em;margin:0;overflow-wrap:normal;hyphens:none}
-.title span{display:inline-block;animation:type .01s steps(1) both;animation-delay:calc(var(--i)*55ms + .2s)}
-@keyframes type{from{opacity:0}}
+.title{position:relative;z-index:2;font:600 clamp(30px,8.9vw,112px)/1 var(--f-mono);letter-spacing:-.045em;margin:0;overflow-wrap:normal;hyphens:none}
+.title{overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.title span{display:inline-block;animation:maskUp .7s var(--ease-enter) calc(var(--i)*6ms + .1s) both}
+@keyframes maskUp{from{transform:translateY(112%)}}
+.hero .subt,.hero-row .lede,.hero .meta,.hero .cta-row{animation:fadeUp .52s var(--ease-enter) both}
+.hero .subt{animation-delay:.45s}.hero-row .lede{animation-delay:.51s}.hero .meta{animation-delay:.57s}.hero .cta-row{animation-delay:.63s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}}
+.polaroid{animation:settle .9s var(--ease-enter) .2s both}
+@keyframes settle{from{scale:.98}}
 .subt{position:relative;z-index:2;font:600 clamp(16px,4.4vw,24px)/1.3 var(--f-mono);margin:10px 0 0;letter-spacing:-.02em;color:var(--ink-2)}
 .hero-row{display:grid;gap:22px;margin-top:24px;position:relative;z-index:2}
 .hero-row .lede{margin-top:0}
-.polaroid{justify-self:start;width:min(220px,62%);background:#FBF8F1;border:1.5px solid var(--ink);padding:10px 10px 12px;transform:rotate(-4deg);box-shadow:4px 4px 0 rgba(28,24,20,.35);position:relative;transition:rotate .3s}
-.polaroid:hover{rotate:3deg}
+.polaroid{justify-self:start;width:min(220px,62%);background:#FBF8F1;border:1.5px solid var(--ink);padding:10px 10px 12px;transform:rotate(-4deg);box-shadow:var(--sh-2);position:relative;transition:translate var(--m-out) var(--ease)}
+.polaroid:hover{translate:0 -2px}
 .polaroid .ph{aspect-ratio:4/3;background:var(--paper-2);border:1px solid var(--line);display:grid;place-items:center;position:relative;overflow:hidden}
 .polaroid .ph svg{width:72%;height:auto;color:var(--sepia)}
 .polaroid .ph .cross{position:absolute;inset:12% 18%;}
 .polaroid .ph .cross path{stroke:var(--red);stroke-width:5;fill:none;stroke-linecap:round}
-.polaroid figcaption{font:600 12px/1.3 var(--f-mono);margin-top:8px;color:var(--ink-2)}
+.polaroid figcaption{font:600 12px/1.3 var(--f-mono);margin-top:8px;color:var(--ink-2);hyphens:none}
 .tape{position:absolute;width:70px;height:20px;background:rgba(201,168,106,.75);top:-9px;left:50%;translate:-50% 0;rotate:3deg}
 .stamp-big{position:absolute;right:6px;bottom:18px;z-index:4;font:700 clamp(24px,7vw,52px)/1 var(--f-mono);letter-spacing:.06em;color:var(--red);border:4px solid var(--red);border-radius:8px;padding:.12em .3em;transform:rotate(-12deg);opacity:.9;animation:stampIn .55s 1.1s cubic-bezier(.3,1.6,.5,1) both;pointer-events:none;mix-blend-mode:multiply}
 .stamp-big small{display:block;font-size:.28em;letter-spacing:.12em;text-align:center;margin-top:.2em}
@@ -138,7 +152,7 @@ a.tag:hover{background:var(--red);border-color:var(--red);color:#fff}
   .stamp-big{right:28px;bottom:30px}
   .meta{grid-template-columns:repeat(4,1fr)}
 }
-@media (min-width:1100px){.polaroid{margin-right:200px}}
+@media (min-width:1100px){.polaroid{margin-right:330px}}
 
 /* police tape band */
 .band-wrap{position:relative;z-index:2;overflow:hidden;padding-block:26px}
@@ -151,8 +165,8 @@ html.gs .track{animation:none}
 
 /* STORY */
 .sheets{display:grid;gap:22px;margin-top:32px}
-.sh{position:relative;background:var(--card);border:1.5px solid var(--ink);padding:44px 18px 20px;box-shadow:5px 5px 0 rgba(28,24,20,.18);transition:translate .25s,box-shadow .25s}
-.sh:hover{translate:-2px -3px;box-shadow:8px 9px 0 rgba(28,24,20,.28)}
+.sh{position:relative;background:var(--card);border:1.5px solid var(--ink);padding:44px 18px 20px;box-shadow:var(--sh-1);transition:translate .25s,box-shadow .25s}
+.sh:hover{translate:0 -2px;box-shadow:var(--sh-2)}
 .sh:nth-child(odd){rotate:-.8deg}.sh:nth-child(even){rotate:.7deg}
 .sh .no{position:absolute;left:18px;top:14px;font:600 12px/1 var(--f-mono);color:var(--mute);display:flex;gap:8px;align-items:center}
 .sh .no .ic{font-size:15px;color:var(--ink)}
@@ -173,12 +187,12 @@ html.gs .track{animation:none}
 .route{padding-block:20px 50px}
 .index{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;counter-reset:n}
 .stop{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--ink);border-left-width:1.5px;padding:12px 12px;border-radius:3px;transition:translate .2s,box-shadow .2s,background .2s}
-.stop:hover{translate:-2px -2px;box-shadow:4px 4px 0 var(--ink);background:#fff}
+.stop:hover{translate:0 -2px;box-shadow:var(--sh-2);background:#fff}
 .stop b{font:700 13px/1 var(--f-mono);color:var(--red);min-width:22px}
 .stop .ic{font-size:20px}
 .stop span{font:600 14px/1.2 var(--f-mono);letter-spacing:-.02em}
-@media (min-width:760px){.index{grid-template-columns:repeat(3,1fr)}}
-@media (min-width:1100px){.index{grid-template-columns:repeat(5,1fr)}}
+.index .stop:last-child{grid-column:span 2}
+@media (min-width:760px){.index{grid-template-columns:repeat(3,1fr)}.index .stop:last-child{grid-column:auto}}
 
 /* TIMELINE */
 .tl{margin-top:32px;background:var(--card);border:2px solid var(--ink);padding:18px 14px 20px;position:relative}
@@ -195,7 +209,7 @@ html.gs .track{animation:none}
 @media (min-width:760px){.zl small{font-size:11.5px;letter-spacing:0}}
 .zone.z1 .zl{color:var(--red)}
 .slot{min-height:78px;display:flex;align-items:center}
-.ev{position:relative;width:100%;background:#fff;border:1.5px solid var(--ink);padding:12px 12px 12px 14px;box-shadow:3px 3px 0 var(--ink)}
+.ev{position:relative;width:100%;background:#fff;border:1.5px solid var(--ink);padding:12px 12px 12px 14px;box-shadow:var(--sh-1)}
 .ev .de{font-size:15.5px;display:block;line-height:1.35}
 .ev small{display:block;font:italic 400 14px/1.35 var(--f-text);color:var(--mute);margin-top:3px}
 .ev .pq{position:absolute;right:-8px;top:-14px;font:700 12px/1 var(--f-mono);color:var(--red);border:2px solid var(--red);background:var(--card);border-radius:4px;padding:4px 6px;rotate:8deg;scale:0;transition:scale .35s cubic-bezier(.3,1.7,.5,1)}
@@ -228,15 +242,15 @@ html.gs .track{animation:none}
 
 /* shared hover for panels */
 .lane,.num,.pain>div,.memo,.revs img,.ev{transition:box-shadow .2s,translate .2s}
-.lane:hover,.num:hover,.pain>div:hover,.memo:hover,.revs img:hover{translate:-2px -2px;box-shadow:5px 5px 0 var(--ink)}
-.ev:hover{box-shadow:5px 5px 0 var(--red)}
-.formula .fx{transition:translate .2s}.formula .fx:hover{translate:0 -3px}
-.wv span{transition:translate .2s}.wv:hover span{translate:0 -3px}
+.lane:hover,.num:hover,.pain>div:hover,.memo:hover,.revs img:hover{translate:0 -2px;box-shadow:var(--sh-2)}
+.ev:hover{box-shadow:var(--sh-2)}
+.formula .fx{transition:translate .2s}.formula .fx:hover{translate:0 -2px}
+.wv span{transition:translate .2s}.wv:hover span{translate:0 -2px}
 
 /* FORMULA */
 .formula{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:28px;font:700 clamp(20px,5.6vw,40px)/1.1 var(--f-mono);letter-spacing:-.03em}
-.formula .fx{background:var(--card);border:2px solid var(--ink);padding:.3em .45em;box-shadow:4px 4px 0 var(--ink)}
-.formula .fx.r{color:var(--red);border-color:var(--red);box-shadow:4px 4px 0 var(--red)}
+.formula .fx{background:var(--card);border:2px solid var(--ink);padding:.3em .45em;box-shadow:var(--sh-2)}
+.formula .fx.r{color:var(--red);border-color:var(--red);box-shadow:var(--sh-2)}
 .formula .op{font-size:.8em;color:var(--mute)}
 .lanes{display:grid;gap:14px;margin-top:28px}
 .lane{background:var(--card);border:1.5px solid var(--ink);padding:16px}
@@ -272,16 +286,16 @@ html.gs .track{animation:none}
 .fans{font:700 clamp(16px,4.4vw,20px)/1.2 var(--f-mono);color:var(--red);opacity:0;translate:-10px 0;transition:opacity .4s,translate .4s}
 .fans.on{opacity:1;translate:0 0}
 .fn{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px}
-.fqq{border:1.5px solid var(--ink);border-radius:3px;padding:10px 12px;font:600 14px/1.35 var(--f-text);display:flex;gap:10px;align-items:center;opacity:.45;background:#fff;transition:opacity .3s,background .3s,color .3s}
+.fqq{border:1.5px solid var(--ink);border-radius:3px;padding:10px 12px;font:600 14px/1.35 var(--f-text);display:flex;gap:10px;align-items:center;opacity:.62;background:#fff;transition:opacity .3s,background .3s,color .3s}
 .fqq .ic{font-size:20px;flex:none}
 .fy{display:flex;align-items:center;gap:6px;opacity:.35;transition:opacity .3s}
 .fy em{font:600 11px/1 var(--f-mono);font-style:normal;color:var(--mute)}
 .res{font:700 14px/1.1 var(--f-mono);padding:8px 10px;border:2px solid var(--red);color:var(--red);background:var(--card);border-radius:4px;text-align:center;max-width:150px;transition:scale .4s cubic-bezier(.3,1.7,.5,1),rotate .4s}
 .res.h{border-color:var(--ink);color:var(--paper);background:var(--ink)}
-.fno{display:flex;align-items:center;gap:6px;height:28px;padding-left:22px;font:600 11px/1 var(--f-mono);color:var(--mute);opacity:.3;transition:opacity .3s}
+.fno{display:flex;align-items:center;gap:6px;height:28px;padding-left:22px;font:600 11px/1 var(--f-mono);color:var(--mute);opacity:.5;transition:opacity .3s}
 .fno::before{content:"";width:2px;height:100%;background:currentColor}
 .fn.chk .fqq{opacity:1}
-.fn.miss .fqq{opacity:.55}
+.fn.miss .fqq{opacity:.7}
 .fn.hit .fqq{opacity:1;background:var(--ink);color:var(--paper)}
 .fn.hit .fy{opacity:1}
 .fn.hit .res{scale:1.1;rotate:-4deg}
@@ -293,7 +307,7 @@ html.gs .track{animation:none}
 /* evidence cards */
 .evid{display:grid;gap:16px;margin-top:30px}
 .card{position:relative;background:var(--card);border:1.5px solid var(--ink);padding:18px 16px 16px;transition:translate .2s,box-shadow .2s}
-.card:hover{translate:-2px -3px;box-shadow:6px 6px 0 var(--ink)}
+.card:hover{translate:0 -2px;box-shadow:var(--sh-3)}
 .card .top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .card .ci{display:grid;place-items:center;width:40px;height:40px;border:1.5px solid var(--ink);border-radius:50%;background:var(--paper);font-size:21px;flex:none}
 .card h3{margin:0;font:700 16px/1.25 var(--f-mono);letter-spacing:-.02em}
@@ -310,9 +324,9 @@ html.gs .track{animation:none}
 .card.catch .de{color:var(--paper)}
 .card.catch .ex span{color:#d9ccb6}
 .card.catch .say{background:transparent;border-color:var(--paper);color:var(--paper)}
-@media (min-width:760px){.evid{grid-template-columns:1fr 1fr}}
-@media (min-width:1100px){.evid{grid-template-columns:repeat(3,1fr)}}
-.slogan{margin-top:28px;background:var(--ink);color:var(--paper);padding:20px 18px;display:grid;gap:8px;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--red)}
+@media (min-width:760px){.evid{grid-template-columns:1fr 1fr}.evid .catch{grid-column:span 2}}
+@media (min-width:1100px){.evid{grid-template-columns:repeat(3,1fr)}.evid .catch{grid-column:auto}}
+.slogan{margin-top:28px;background:var(--ink);color:var(--paper);padding:20px 18px;display:grid;gap:8px;border:2px solid var(--ink);box-shadow:var(--sh-3)}
 .slogan .de{color:var(--paper);font-size:clamp(18px,5vw,28px);line-height:1.3}
 .slogan span{color:#d9ccb6;font-style:italic}
 
@@ -321,7 +335,7 @@ html.gs .track{animation:none}
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='36'%3E%3Cpath d='M0 35.5H40' stroke='%23EFE6D2' stroke-opacity='.16' stroke-width='1'/%3E%3C/svg%3E")}
 .lu{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .sus{border:0;background:transparent;color:var(--paper);text-align:center;padding:8px 4px 10px;display:grid;justify-items:center;gap:8px;border-radius:4px;transition:background .2s,translate .2s}
-.sus:hover{background:rgba(239,230,210,.08);translate:0 -3px}
+.sus:hover{background:rgba(239,230,210,.08);translate:0 -2px}
 .sus .hh{font:600 11px/1 var(--f-mono);color:#a99a83;justify-self:end;margin-right:6px}
 .sus .sil{font-size:58px;color:var(--paper)}
 .sus .sil .ic{stroke-width:1.3}
@@ -364,7 +378,7 @@ html.gs .track{animation:none}
 /* VERHÖR */
 .vh{display:grid;gap:14px;margin-top:28px}
 .vq{background:var(--card);border:1.5px solid var(--ink);padding:16px;position:relative;transition:box-shadow .2s,translate .2s}
-.vq:hover{box-shadow:5px 5px 0 var(--ink);translate:-2px -2px}
+.vq:hover{box-shadow:var(--sh-2);translate:0 -2px}
 .vq .vn{font:700 12px/1 var(--f-mono);color:var(--red)}
 .vq .vs{font:600 clamp(17px,4.6vw,22px)/1.4 var(--f-mono);margin:8px 0 12px;letter-spacing:-.02em}
 .vq .vs u{text-decoration:none;display:inline-block;min-width:4.6em;border-bottom:2.5px solid var(--ink);text-align:center;color:var(--red)}
@@ -382,13 +396,13 @@ html.gs .track{animation:none}
 .vcount{font:700 20px/1 var(--f-mono)}
 .vfinal{font:700 clamp(28px,8vw,56px)/1 var(--f-mono);letter-spacing:.06em;color:var(--red);border:4px solid var(--red);border-radius:8px;padding:.1em .3em;transform:rotate(-8deg) scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
 .vfinal.on{transform:rotate(-8deg) scale(1)}
-@media (min-width:900px){.vh{grid-template-columns:1fr 1fr}}
+@media (min-width:900px){.vh{grid-template-columns:1fr 1fr}.vh .vq:last-child{grid-column:span 2}}
 
 /* VIDEO */
-.vid{margin-top:26px;position:relative;aspect-ratio:16/9;background:var(--drawer);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);overflow:hidden;max-width:960px}
+.vid{margin-top:26px;position:relative;aspect-ratio:16/9;background:var(--drawer);border:2px solid var(--ink);box-shadow:var(--sh-3);overflow:hidden;max-width:960px}
 .vid button{position:absolute;inset:0;width:100%;border:0;background:transparent;color:var(--paper);display:grid;place-items:center;align-content:center;gap:12px;font:700 15px/1.3 var(--f-mono)}
 .vid .pb{width:76px;height:76px;border-radius:50%;background:var(--red);display:grid;place-items:center;transition:scale .2s}
-.vid button:hover .pb{scale:1.1}
+.vid button:hover .pb{scale:1.05}
 .vid .pb .ic{font-size:32px;fill:#fff;stroke:#fff;margin-left:4px}
 .vid small{font:400 13px/1.3 var(--f-mono);color:#b9ab95}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -418,7 +432,7 @@ html.gs .track{animation:none}
 .conf{position:absolute;width:10px;height:14px;left:50%;top:40%;pointer-events:none}
 
 /* CHEAT */
-.cheat{margin-top:28px;background:var(--card);border:2px solid var(--ink);padding:22px 16px;position:relative;box-shadow:8px 8px 0 var(--ink)}
+.cheat{margin-top:28px;background:var(--card);border:2px solid var(--ink);padding:22px 16px;position:relative;box-shadow:var(--sh-3)}
 .cheat .rows{display:grid;gap:0}
 .cr{display:grid;grid-template-columns:30px 1fr;gap:4px 12px;padding:12px 0;border-bottom:1.5px dashed var(--line)}
 .cr:last-child{border-bottom:0}
@@ -457,7 +471,7 @@ html.gs .track{animation:none}
 @media (min-width:760px){.pain{grid-template-columns:1fr 1fr}}
 .shots{display:grid;gap:16px;margin-top:28px}
 .shot{margin:0;background:var(--card);border:1.5px solid var(--ink);padding:10px;transition:translate .2s,box-shadow .2s}
-.shot:hover{translate:-2px -3px;box-shadow:6px 6px 0 var(--ink)}
+.shot:hover{translate:0 -2px;box-shadow:var(--sh-3)}
 .shot img{width:100%;height:auto;border:1px solid var(--line)}
 .shot figcaption{font:500 14px/1.4 var(--f-text);margin-top:8px}
 .shot figcaption b{font-family:var(--f-mono)}
@@ -474,12 +488,14 @@ html.gs .track{animation:none}
 @media (min-width:760px){.exam dl div{grid-template-columns:200px 1fr;gap:16px}}
 .prices{display:grid;gap:18px;margin-top:28px}
 .price{position:relative;background:var(--card);border:2px solid var(--ink);padding:22px 18px;display:flex;flex-direction:column;gap:10px;transition:translate .2s,box-shadow .2s}
-.price:hover{translate:-2px -3px;box-shadow:7px 7px 0 var(--ink)}
+.price:hover{translate:0 -2px;box-shadow:var(--sh-3)}
 .price h3{margin:0;font:700 26px/1 var(--f-mono);letter-spacing:-.03em}
 .price .amount{font:700 clamp(38px,10vw,56px)/1 var(--f-mono);letter-spacing:-.05em}
 .price .amount s{font-size:.45em;color:var(--mute)}
 .price ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:15.5px}
-.price li::before{content:"✓ ";color:var(--red);font-weight:700}
+.price li{position:relative;padding-left:22px}
+.price li::before{content:"";position:absolute;left:3px;top:.42em;width:10px;height:5px;border-left:2px solid var(--red);border-bottom:2px solid var(--red);rotate:-45deg}
+.price.best li::before{border-color:#F08A7E}
 .price .btn{margin-top:auto}
 .price.best{background:var(--ink);color:var(--paper)}
 .price.best .amount s{color:#a99a83}
@@ -489,7 +505,7 @@ html.gs .track{animation:none}
 .fine{font-size:14.5px;color:var(--mute);margin-top:18px;max-width:70ch}
 .fine a{color:var(--red);font-weight:600}
 .fine a:hover{color:var(--ink)}
-.final{margin-top:56px;background:var(--ink);color:var(--paper);padding:32px 20px;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--red)}
+.final{margin-top:56px;background:var(--ink);color:var(--paper);padding:32px 20px;border:2px solid var(--ink);box-shadow:var(--sh-3)}
 .final .h{color:var(--paper)}
 .final .lede{color:#d9ccb6}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom,0px));transform:translateY(110%);transition:transform .35s}
@@ -502,6 +518,10 @@ footer{position:relative;z-index:1;border-top:1.5px dashed var(--line);padding:2
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 .adpad footer{padding-bottom:96px}
 
+@media not ((hover:hover) and (pointer:fine)){
+  .btn:hover,.polaroid:hover,.sh:hover,.stop:hover,.lane:hover,.num:hover,.pain>div:hover,.memo:hover,.revs img:hover,.card:hover,.vq:hover,.shot:hover,.price:hover,.formula .fx:hover,.wv:hover span,.sus:hover,.chip:hover,.vq .vo button:hover,.qo button:hover{translate:none}
+  .say:hover,.vid button:hover .pb{scale:none}
+}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -755,15 +775,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     </div>
 
     <div class="evid">
-      <article class="card rv"><span class="tg h">hatte</span><div class="top"><span class="ci"><svg class="ic"><use href="#i-box"/></svg></span><h3>Есть прямой объект</h3><span class="n">01</span></div><p>Глагол что-то делает с чем-то. Akkusativ без предлога.</p><div class="ex"><button class="say" data-say="Als ich kam, hatte Otto schon ein Brötchen gegessen." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Als ich kam, hatte Otto schon ein Brötchen gegessen.</b><span>Когда я пришёл, Отто уже съел булочку. <span class="joke">(Булочка не выжила.)</span></span></div></div></article>
-      <article class="card rv"><span class="tg h">hatte</span><div class="top"><span class="ci"><svg class="ic"><use href="#i-self"/></svg></span><h3>Возвратные с sich</h3><span class="n">02</span></div><p>Делаешь что-то с самим собой.</p><div class="ex"><button class="say" data-say="Als ich kam, hatte sich Otto gerade geduscht." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Als ich kam, hatte sich Otto gerade geduscht.</b><span>Когда я пришёл, Отто как раз принял душ.</span></div></div></article>
-      <article class="card rv"><span class="tg h">hatte</span><div class="top"><span class="ci"><svg class="ic"><use href="#i-hourglass"/></svg></span><h3>Длится на месте</h3><span class="n">03</span></div><p>arbeiten, leben, schlafen. Время идёт, ты никуда не идёшь.</p><div class="ex"><button class="say" data-say="Als ich kam, hatte Otto schon fünf Stunden gearbeitet." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Als ich kam, hatte Otto schon fünf Stunden gearbeitet.</b><span>Когда я пришёл, Отто уже пять часов работал. <span class="joke">(Отто, иди домой.)</span></span></div></div></article>
-      <article class="card rv"><span class="tg h">hatte</span><div class="top"><span class="ci"><svg class="ic"><use href="#i-startstop"/></svg></span><h3>Начало и конец</h3><span class="n">04</span></div><p>anfangen, beginnen, aufhören.</p><div class="ex"><button class="say" data-say="Als wir ankamen, hatte der Film schon angefangen." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Als wir ankamen, hatte der Film schon angefangen.</b><span>Когда мы пришли, фильм уже начался.</span></div></div></article>
-      <article class="card rv"><span class="tg h">hatte</span><div class="top"><span class="ci"><svg class="ic"><use href="#i-key"/></svg></span><h3>Сам haben</h3><span class="n">05</span></div><p>hatte + gehabt. Звучит смешно, работает железно.</p><div class="ex"><button class="say" data-say="Vor dem Umzug hatte ich nie ein eigenes Zimmer gehabt." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Vor dem Umzug hatte ich nie ein eigenes Zimmer gehabt.</b><span>До переезда у меня никогда не было своей комнаты. <span class="joke">(Общага не считается.)</span></span></div></div></article>
-      <article class="card rv"><span class="tg w">war</span><div class="top"><span class="ci"><svg class="ic"><use href="#i-move"/></svg></span><h3>Движение</h3><span class="n">06</span></div><p>fahren, gehen, reisen, aufstehen. Был тут, стал там.</p><div class="ex"><button class="say" data-say="Als ich anrief, war Otto schon nach Wien gefahren." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Als ich anrief, war Otto schon nach Wien gefahren.</b><span>Когда я позвонил, Отто уже уехал в Вену.</span></div></div></article>
-      <article class="card rv"><span class="tg w">war</span><div class="top"><span class="ci"><svg class="ic"><use href="#i-change"/></svg></span><h3>Смена состояния</h3><span class="n">07</span></div><p>werden, einschlafen, aufwachen, sterben. Был один, стал другой.</p><div class="ex"><button class="say" data-say="Als ich nach Hause kam, war mein Mitbewohner schon eingeschlafen." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Als ich nach Hause kam, war mein Mitbewohner schon eingeschlafen.</b><span>Когда я пришёл домой, сосед уже уснул.</span></div></div></article>
-      <article class="card rv"><span class="tg w">war</span><div class="top"><span class="ci"><svg class="ic"><use href="#i-be"/></svg></span><h3>Сам sein</h3><span class="n">08</span></div><p>war + gewesen. Всегда. Без обсуждений.</p><div class="ex"><button class="say" data-say="Vor 2023 war ich noch nie in Österreich gewesen." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Vor 2023 war ich noch nie in Österreich gewesen.</b><span>До 2023 года я ни разу не был в Австрии.</span></div></div></article>
-      <article class="card catch rv"><span class="tg w" style="background:var(--drawer)">hatte</span><div class="top"><span class="ci"><svg class="ic"><use href="#i-car"/></svg></span><h3>Подвох</h3><span class="n">09</span></div><p>Глагол движения с прямым объектом берёт hatte. Машину ведёшь ты, значит есть объект.</p><div class="ex"><button class="say" data-say="Ich hatte das Auto schon in die Garage gefahren." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Ich hatte das Auto schon in die Garage gefahren.</b><span>Я уже загнал машину в гараж.</span></div></div></article>
+      <article class="card rv"><span class="tg h">hatte</span><div class="top"><span class="ci"><svg class="ic"><use href="#i-box"/></svg></span><h3>Есть прямой объект</h3></div><p>Глагол что-то делает с чем-то. Akkusativ без предлога.</p><div class="ex"><button class="say" data-say="Als ich kam, hatte Otto schon ein Brötchen gegessen." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Als ich kam, hatte Otto schon ein Brötchen gegessen.</b><span>Когда я пришёл, Отто уже съел булочку. <span class="joke">(Булочка не выжила.)</span></span></div></div></article>
+      <article class="card rv"><span class="tg h">hatte</span><div class="top"><span class="ci"><svg class="ic"><use href="#i-self"/></svg></span><h3>Возвратные с sich</h3></div><p>Делаешь что-то с самим собой.</p><div class="ex"><button class="say" data-say="Als ich kam, hatte sich Otto gerade geduscht." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Als ich kam, hatte sich Otto gerade geduscht.</b><span>Когда я пришёл, Отто как раз принял душ.</span></div></div></article>
+      <article class="card rv"><span class="tg h">hatte</span><div class="top"><span class="ci"><svg class="ic"><use href="#i-hourglass"/></svg></span><h3>Длится на месте</h3></div><p>arbeiten, leben, schlafen. Время идёт, ты никуда не идёшь.</p><div class="ex"><button class="say" data-say="Als ich kam, hatte Otto schon fünf Stunden gearbeitet." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Als ich kam, hatte Otto schon fünf Stunden gearbeitet.</b><span>Когда я пришёл, Отто уже пять часов работал. <span class="joke">(Отто, иди домой.)</span></span></div></div></article>
+      <article class="card rv"><span class="tg h">hatte</span><div class="top"><span class="ci"><svg class="ic"><use href="#i-startstop"/></svg></span><h3>Начало и конец</h3></div><p>anfangen, beginnen, aufhören.</p><div class="ex"><button class="say" data-say="Als wir ankamen, hatte der Film schon angefangen." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Als wir ankamen, hatte der Film schon angefangen.</b><span>Когда мы пришли, фильм уже начался.</span></div></div></article>
+      <article class="card rv"><span class="tg h">hatte</span><div class="top"><span class="ci"><svg class="ic"><use href="#i-key"/></svg></span><h3>Сам haben</h3></div><p>hatte + gehabt. Звучит смешно, работает железно.</p><div class="ex"><button class="say" data-say="Vor dem Umzug hatte ich nie ein eigenes Zimmer gehabt." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Vor dem Umzug hatte ich nie ein eigenes Zimmer gehabt.</b><span>До переезда у меня никогда не было своей комнаты. <span class="joke">(Общага не считается.)</span></span></div></div></article>
+      <article class="card rv"><span class="tg w">war</span><div class="top"><span class="ci"><svg class="ic"><use href="#i-move"/></svg></span><h3>Движение</h3></div><p>fahren, gehen, reisen, aufstehen. Был тут, стал там.</p><div class="ex"><button class="say" data-say="Als ich anrief, war Otto schon nach Wien gefahren." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Als ich anrief, war Otto schon nach Wien gefahren.</b><span>Когда я позвонил, Отто уже уехал в Вену.</span></div></div></article>
+      <article class="card rv"><span class="tg w">war</span><div class="top"><span class="ci"><svg class="ic"><use href="#i-change"/></svg></span><h3>Смена состояния</h3></div><p>werden, einschlafen, aufwachen, sterben. Был один, стал другой.</p><div class="ex"><button class="say" data-say="Als ich nach Hause kam, war mein Mitbewohner schon eingeschlafen." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Als ich nach Hause kam, war mein Mitbewohner schon eingeschlafen.</b><span>Когда я пришёл домой, сосед уже уснул.</span></div></div></article>
+      <article class="card rv"><span class="tg w">war</span><div class="top"><span class="ci"><svg class="ic"><use href="#i-be"/></svg></span><h3>Сам sein</h3></div><p>war + gewesen. Всегда. Без обсуждений.</p><div class="ex"><button class="say" data-say="Vor 2023 war ich noch nie in Österreich gewesen." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Vor 2023 war ich noch nie in Österreich gewesen.</b><span>До 2023 года я ни разу не был в Австрии.</span></div></div></article>
+      <article class="card catch rv"><span class="tg w" style="background:var(--drawer)">hatte</span><div class="top"><span class="ci"><svg class="ic"><use href="#i-car"/></svg></span><h3>Подвох</h3></div><p>Глагол движения с прямым объектом берёт hatte. Машину ведёшь ты, значит есть объект.</p><div class="ex"><button class="say" data-say="Ich hatte das Auto schon in die Garage gefahren." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Ich hatte das Auto schon in die Garage gefahren.</b><span>Я уже загнал машину в гараж.</span></div></div></article>
     </div>
 
     <div class="slogan rv"><b class="de" lang="de">Wenn Bewegung oder Veränderung, dann war. Sonst hatte.</b><span>Движение или перемена → war. Всё остальное → hatte. Повесь над столом.</span></div>
@@ -774,7 +794,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <section id="lineup">
   <div class="wrap">
     <h2 class="h">Подозреваемые: стоят на месте, а берут <span class="sp">war</span></h2>
-    <p class="lede rv">Какого хрена bleiben с war? Ты же стоишь на месте. Логики нет. Это шесть исключений. Их просто запоминаешь в лицо. Нажми на любого.</p>
+    <p class="lede rv">Какого хрена bleiben с war? Ты же стоишь на месте. Логики нет. Это шесть исключений. Их запоминаешь в лицо. Нажми на любого.</p>
     <div class="lineup rv">
       <div class="lu" id="lu">
         <button type="button" class="sus" data-say="Er war zu Hause geblieben."><span class="hh">190</span><span class="sil"><svg class="ic"><use href="#i-anchor"/></svg></span><span class="plate"><small>01 · bleiben</small>war geblieben</span><span class="exl"><b lang="de">Er war zu Hause geblieben.</b>Он остался дома. (Интроверт со стажем.)</span></button>
@@ -865,7 +885,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <!-- QUIZ -->
 <section id="quiz">
   <div class="wrap">
-    <h2 class="h">Проверь себя. <span class="sp">Честно.</span></h2>
+    <h2 class="h">Проверь себя на <span class="sp">шести</span> фразах</h2>
     <div class="quiz rv" id="qz" aria-live="polite"></div>
   </div>
 </section>
@@ -902,7 +922,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
 <section class="plat" id="platform">
   <div class="wrap">
-    <h2 class="h">340+ гайдов. <span class="rd">Один архив.</span></h2>
+    <h2 class="h">340+ гайдов в <span class="rd">одном архиве</span></h2>
     <p class="lede rv">Этот гайд ты прочитал за 8 минут. На платформе таких 340. Каждый коротко, с видео, упражнением и разбором ответов.</p>
 
     <div class="nums rv">
@@ -915,7 +935,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
       <p>Знаю, как выглядит твой немецкий сейчас. Как дело, которое ведут пять следователей.</p>
       <p>Одна тема на YouTube. Вторая в Телеграме. Третья в “Избранном” среди 200 скринов. Таблица времён из 2014 года, где половина с ошибками.</p>
       <p>Через месяц улики потеряны. Мотивация тоже.</p>
-      <p><b>Ты нормально учишь. Тебе просто не хватает одного архива.</b></p>
+      <p><b>Ты нормально учишь. Тебе не хватает одного архива.</b></p>
     </div>
 
     <div class="pain">
@@ -990,8 +1010,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     <p class="fine">Платформа работает в Notion. Скачиваешь приложение на телефон или ноутбук и заходишь даже без интернета. Цену планируем поднять после новых обновлений. Кто уже купил, получает все обновления бесплатно. Вопросы пиши в Telegram: <a href="https://t.me/stellasdeutsch" target="_blank" rel="noopener">@stellasdeutsch</a></p>
 
     <div class="final">
-      <h2 class="h">Это дело закрыто. <span class="sp" style="color:#F08A7E">Осталось 339.</span></h2>
-      <p class="lede">Немецкий это просто язык. Держи его на губах, а не в голове.</p>
+      <h2 class="h">В архиве ждут ещё <span class="sp" style="color:#F08A7E">339 дел</span></h2>
+      <p class="lede">Следующая тема уже лежит в архиве. Открываешь и разбираешь за восемь минут.</p>
       <div class="cta-row"><a class="btn red big" href="https://app.lava.top/801303618?tabId=products&sort=published" target="_blank" rel="noopener">Хочу систему <svg class="ic"><use href="#i-right"/></svg></a></div>
     </div>
   </div>
@@ -999,7 +1019,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
 </main>
 
-<footer><div class="wrap"><span>Stellas · немецкий без воды</span><span>Дело: Plusquamperfekt · B1 · 2026</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Stellas</span><span>Plusquamperfekt, уровень B1</span></div></footer>
 
 
 <div class="dock" id="dock" aria-hidden="true">
@@ -1091,7 +1111,6 @@ function pqpInit(){
     G.from('#anat .wv', {y:-36, rotation:function(){ return G.utils.random(-8,8); }, duration:.7, ease:'back.out(2)', stagger:.1, scrollTrigger:{trigger:'#anat', start:'top 85%', once:true}});
     G.from('.cheat .stamp-big', {scale:2.6, rotation:-30, duration:.6, ease:'back.out(2.5)', scrollTrigger:{trigger:'.cheat', start:'top 80%', once:true}});
     G.to('#prog', {scaleX:1, ease:'none', scrollTrigger:{trigger:'main', start:'top top', end:'bottom bottom', scrub:.3}});
-    G.to('.polaroid', {yPercent:-14, ease:'none', scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true}});
     // police tape marquee reacts to scroll speed
     $$('.track').forEach(function(tr){
       var loop = G.fromTo(tr, {xPercent:0}, {xPercent:-50, duration:28, ease:'none', repeat:-1});
