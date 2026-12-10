@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Plusquamperfekt для B1 как детективное дело: hatte или war, nachdem, допрос и тест. Гайд Stellas.">
+<meta name="description" content="x">
 <meta property="og:title" content="Plusquamperfekt: дело о прошлом до прошлого">
-<meta property="og:description" content="Plusquamperfekt для B1 как детективное дело: hatte или war, nachdem, допрос и тест. Гайд Stellas.">
+<meta property="og:description" content="x">
 <meta name="theme-color" content="#EFE6D2">
 <link rel="icon" href="../media/logo.webp">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}</style>
@@ -39,6 +39,14 @@
   --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
   --f-text:"Literata",Georgia,"Times New Roman",serif;
   --gut:16px;
+  --fs-xs:clamp(13px,12.6px + .1vw,14px);
+  --fs-sm:clamp(15px,14.6px + .1vw,16px);
+  --fs-body:clamp(17px,16.3px + .19vw,19px);
+  --fs-lead:clamp(20px,19.3px + .19vw,22px);
+  --fs-h3:clamp(22px,19.8px + .57vw,28px);
+  --fs-h2:clamp(30px,21.8px + 2.1vw,52px);
+  --fs-display:clamp(34px,6.4px + 7.33vw,112px);
+  --read:720px;
 }
 @media (min-width:760px){:root{--gut:32px}}
 *{box-sizing:border-box}
@@ -46,9 +54,12 @@
 html{scrollbar-color:var(--sepia) var(--paper-2);accent-color:var(--red);caret-color:var(--red)}
 .conj,.vcount,.qn,.num b,.price .amount,.hh{font-variant-numeric:tabular-nums}
 html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--f-text);-webkit-font-smoothing:antialiased}
+body{background:var(--paper);color:var(--ink);font:400 var(--fs-body)/1.55 var(--f-text);-webkit-font-smoothing:antialiased}
 main{overflow-x:clip;position:relative}
-main,footer{hyphens:auto;-webkit-hyphens:auto}
+main,footer{hyphens:manual;-webkit-hyphens:manual}
+main p,main li{hyphens:auto;-webkit-hyphens:auto;text-wrap:pretty}
+h1,h2,h3,.btn,.tag,.chip,.stop,.res,.seg button,.plate,.vo button,.qo button{hyphens:manual;-webkit-hyphens:manual}
+h1,h2,h3{text-wrap:balance}
 [lang="de"]{hyphens:manual;-webkit-hyphens:manual}
 img,video,iframe{max-width:100%;display:block}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -62,7 +73,7 @@ section{position:relative;z-index:1;padding-block:56px;scroll-margin-top:60px}
 @media (min-width:760px){section{padding-block:84px}}
 
 /* type */
-.h{font:600 clamp(26px,6.8vw,58px)/1.08 var(--f-mono);letter-spacing:-.035em;margin:0;text-transform:none;text-wrap:balance;overflow-wrap:break-word;max-width:22ch}
+.h{font:600 clamp(26px,6.8vw,58px)/1.08 var(--f-mono);letter-spacing:0;margin:0;text-transform:none;text-wrap:balance;overflow-wrap:break-word;max-width:22ch}
 .h .wd{display:inline-block}
 .h.s{font-size:clamp(24px,6vw,44px)}
 .rd{display:inline-block;background:var(--ink);color:var(--paper);padding:0 .18em;transform:rotate(-1deg)}
@@ -70,7 +81,7 @@ section{position:relative;z-index:1;padding-block:56px;scroll-margin-top:60px}
 .lede{font:400 clamp(18px,4.6vw,23px)/1.45 var(--f-text);color:var(--ink-2);max-width:36ch;margin:18px 0 0}
 .copy{max-width:62ch}
 .copy p{margin:0 0 12px}
-.de{font-family:var(--f-mono);font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.de{font-family:var(--f-mono);font-weight:600;color:var(--ink);letter-spacing:0}
 .joke{color:var(--mute);font-style:italic}
 mark{background:none;color:var(--red);font-weight:700}
 .mono{font-family:var(--f-mono)}
@@ -81,7 +92,7 @@ a.tag{transition:background .2s,color .2s,border-color .2s}
 a.tag:hover{background:var(--red);border-color:var(--red);color:#fff}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border-radius:4px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);font:700 15px/1 var(--f-mono);letter-spacing:-.01em;cursor:pointer;transition:translate var(--m-out) var(--ease),scale 90ms,box-shadow var(--m-out),background var(--m-out),color var(--m-out)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border-radius:4px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);font:700 15px/1 var(--f-mono);letter-spacing:0;cursor:pointer;transition:translate var(--m-out) var(--ease),scale 90ms,box-shadow var(--m-out),background var(--m-out),color var(--m-out)}
 .btn:hover{translate:0 -1px;box-shadow:var(--sh-2);transition-duration:var(--m-in)}
 .btn:active{translate:0 1px;scale:.985;transition-duration:90ms}
 .btn.red{background:var(--red);border-color:var(--red)}
@@ -107,7 +118,7 @@ a.tag:hover{background:var(--red);border-color:var(--red);color:#fff}
 .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:12px}
 .brand{display:flex;align-items:center;gap:8px}
 .brand img{width:30px;height:30px}
-.brand b{font:700 19px/1 var(--f-mono);letter-spacing:-.04em}
+.brand b{font:700 19px/1 var(--f-mono);letter-spacing:0}
 .brand:hover b{color:var(--red)}
 .prog{position:absolute;left:0;bottom:-1.5px;height:3px;width:100%;background:var(--red);transform-origin:left;transform:scaleX(0)}
 
@@ -118,7 +129,7 @@ a.tag:hover{background:var(--red);border-color:var(--red);color:#fff}
 .folder .sheet{position:absolute;inset:14px 12px auto auto;width:62%;height:40px;background:var(--card);border:1.5px solid var(--ink);transform:rotate(2deg) translateY(-34px);z-index:-1}
 .clip{position:absolute;right:20%;top:-30px;width:26px;height:64px;z-index:3}
 .clip path{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round}
-.title{position:relative;z-index:2;font:600 clamp(30px,8.9vw,112px)/1 var(--f-mono);letter-spacing:-.045em;margin:0;overflow-wrap:normal;hyphens:none}
+.title{position:relative;z-index:2;font:600 clamp(30px,8.9vw,112px)/1 var(--f-mono);letter-spacing:0;margin:0;overflow-wrap:normal;hyphens:none}
 .title{overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
 .title span{display:inline-block;animation:maskUp .7s var(--ease-enter) calc(var(--i)*6ms + .1s) both}
 @keyframes maskUp{from{transform:translateY(112%)}}
@@ -127,7 +138,7 @@ a.tag:hover{background:var(--red);border-color:var(--red);color:#fff}
 @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}}
 .polaroid{animation:settle .9s var(--ease-enter) .2s both}
 @keyframes settle{from{scale:.98}}
-.subt{position:relative;z-index:2;font:600 clamp(16px,4.4vw,24px)/1.3 var(--f-mono);margin:10px 0 0;letter-spacing:-.02em;color:var(--ink-2)}
+.subt{position:relative;z-index:2;font:600 clamp(16px,4.4vw,24px)/1.3 var(--f-mono);margin:10px 0 0;letter-spacing:0;color:var(--ink-2)}
 .hero-row{display:grid;gap:22px;margin-top:24px;position:relative;z-index:2}
 .hero-row .lede{margin-top:0}
 .polaroid{justify-self:start;width:min(220px,62%);background:#FBF8F1;border:1.5px solid var(--ink);padding:10px 10px 12px;transform:rotate(-4deg);box-shadow:var(--sh-2);position:relative;transition:translate var(--m-out) var(--ease)}
@@ -144,7 +155,7 @@ a.tag:hover{background:var(--red);border-color:var(--red);color:#fff}
 .meta{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin-top:34px}
 .meta div{border-top:1.5px dashed var(--line);padding:10px 0 14px}
 .meta small{display:flex;align-items:center;gap:6px;font:600 12px/1.2 var(--f-mono);color:var(--mute)}
-.meta b{font:700 17px/1.3 var(--f-mono);letter-spacing:-.02em}
+.meta b{font:700 17px/1.3 var(--f-mono);letter-spacing:0}
 @media (min-width:760px){
   .folder{padding:70px 40px 40px}
   .hero-row{grid-template-columns:1fr auto;align-items:end}
@@ -180,7 +191,7 @@ html.gs .track{animation:none}
 .sh.punch .de{color:var(--paper)}
 .sh.punch .quote small{color:#cbbda6}
 .sh .pin{position:absolute;right:16px;top:12px;width:16px;height:16px;border-radius:50%;background:var(--red);border:2px solid var(--ink)}
-.after{margin-top:30px;font:700 clamp(19px,4.8vw,26px)/1.35 var(--f-mono);letter-spacing:-.02em;max-width:34ch}
+.after{margin-top:30px;font:700 clamp(19px,4.8vw,26px)/1.35 var(--f-mono);letter-spacing:0;max-width:34ch}
 @media (min-width:760px){.sheets{grid-template-columns:1fr 1fr;gap:28px}}
 
 /* ROUTE */
@@ -190,7 +201,7 @@ html.gs .track{animation:none}
 .stop:hover{translate:0 -2px;box-shadow:var(--sh-2);background:#fff}
 .stop b{font:700 13px/1 var(--f-mono);color:var(--red);min-width:22px}
 .stop .ic{font-size:20px}
-.stop span{font:600 14px/1.2 var(--f-mono);letter-spacing:-.02em}
+.stop span{font:600 14px/1.2 var(--f-mono);letter-spacing:0}
 .index .stop:last-child{grid-column:span 2}
 @media (min-width:760px){.index{grid-template-columns:repeat(3,1fr)}.index .stop:last-child{grid-column:auto}}
 
@@ -205,7 +216,7 @@ html.gs .track{animation:none}
 .zone{position:relative;display:grid;grid-template-columns:90px 1fr;gap:22px;align-items:center;padding:14px 0;border-top:1.5px dashed var(--line)}
 .zone:first-child{border-top:0}
 .zl{font:700 13px/1.25 var(--f-mono)}
-.zl small{display:block;font-weight:400;font-size:10px;letter-spacing:-.03em;color:var(--mute);margin-top:2px}
+.zl small{display:block;font-weight:400;font-size:10px;letter-spacing:0;color:var(--mute);margin-top:2px}
 @media (min-width:760px){.zl small{font-size:11.5px;letter-spacing:0}}
 .zone.z1 .zl{color:var(--red)}
 .slot{min-height:78px;display:flex;align-items:center}
@@ -240,6 +251,7 @@ html.gs .track{animation:none}
 .memo p{margin:0}
 .memo b{font-family:var(--f-mono)}
 
+
 /* shared hover for panels */
 .lane,.num,.pain>div,.memo,.revs img,.ev{transition:box-shadow .2s,translate .2s}
 .lane:hover,.num:hover,.pain>div:hover,.memo:hover,.revs img:hover{translate:0 -2px;box-shadow:var(--sh-2)}
@@ -248,14 +260,14 @@ html.gs .track{animation:none}
 .wv span{transition:translate .2s}.wv:hover span{translate:0 -2px}
 
 /* FORMULA */
-.formula{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:28px;font:700 clamp(20px,5.6vw,40px)/1.1 var(--f-mono);letter-spacing:-.03em}
+.formula{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:28px;font:700 clamp(20px,5.6vw,40px)/1.1 var(--f-mono);letter-spacing:0}
 .formula .fx{background:var(--card);border:2px solid var(--ink);padding:.3em .45em;box-shadow:var(--sh-2)}
 .formula .fx.r{color:var(--red);border-color:var(--red);box-shadow:var(--sh-2)}
 .formula .op{font-size:.8em;color:var(--mute)}
 .lanes{display:grid;gap:14px;margin-top:28px}
 .lane{background:var(--card);border:1.5px solid var(--ink);padding:16px}
 .lane h3{margin:0 0 6px;font:700 15px/1.2 var(--f-mono);display:flex;align-items:center;gap:8px}
-.lane .big{font:700 clamp(22px,6vw,34px)/1.25 var(--f-mono);letter-spacing:-.03em}
+.lane .big{font:700 clamp(22px,6vw,34px)/1.25 var(--f-mono);letter-spacing:0}
 .lane p{margin:6px 0 0;color:var(--mute);font-style:italic}
 @media (min-width:760px){.lanes{grid-template-columns:1fr 1fr}}
 .conj{width:100%;max-width:520px;border-collapse:collapse;margin-top:26px;font-family:var(--f-mono)}
@@ -267,7 +279,7 @@ html.gs .track{animation:none}
 .conj tbody tr:hover{background:var(--card)}
 .pz{margin-top:30px;background:var(--drawer);color:var(--paper);padding:20px 16px;border:2px solid var(--ink)}
 .pz h3{margin:0;font:700 16px/1.25 var(--f-mono);display:flex;gap:8px;align-items:center}
-.pz .row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:16px;font:700 clamp(22px,6.4vw,40px)/1.15 var(--f-mono);letter-spacing:-.03em}
+.pz .row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:16px;font:700 clamp(22px,6.4vw,40px)/1.15 var(--f-mono);letter-spacing:0}
 .pz .inf{color:#cdbfa8}
 .pz .arr{color:var(--red-2);font-size:.7em}
 .pz .res{display:inline-block}
@@ -310,7 +322,7 @@ html.gs .track{animation:none}
 .card:hover{translate:0 -2px;box-shadow:var(--sh-3)}
 .card .top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .card .ci{display:grid;place-items:center;width:40px;height:40px;border:1.5px solid var(--ink);border-radius:50%;background:var(--paper);font-size:21px;flex:none}
-.card h3{margin:0;font:700 16px/1.25 var(--f-mono);letter-spacing:-.02em}
+.card h3{margin:0;font:700 16px/1.25 var(--f-mono);letter-spacing:0}
 .card .n{margin-left:auto;font:600 12px/1 var(--f-mono);color:var(--mute)}
 .card .tg{position:absolute;right:12px;top:-13px;font:700 13px/1 var(--f-mono);padding:5px 8px;border-radius:3px;transform:rotate(4deg)}
 .card .tg.h{background:var(--ink);color:var(--paper)}
@@ -349,7 +361,7 @@ html.gs .track{animation:none}
 
 /* NACHDEM */
 .anat{margin-top:30px;background:var(--card);border:2px solid var(--ink);padding:20px 14px}
-.anat .sent{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;font:700 clamp(17px,4.6vw,26px)/1.2 var(--f-mono);letter-spacing:-.02em}
+.anat .sent{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;font:700 clamp(17px,4.6vw,26px)/1.2 var(--f-mono);letter-spacing:0}
 .wv{display:inline-flex;flex-direction:column;align-items:flex-start;gap:4px}
 .wv span{padding:6px 8px;border:1.5px solid var(--ink);background:#fff}
 .wv em{font:600 10.5px/1 var(--f-mono);font-style:normal;color:var(--mute)}
@@ -364,7 +376,7 @@ html.gs .track{animation:none}
 .zf .seg button{color:var(--paper)}
 .zf .seg button:hover{background:rgba(239,230,210,.1)}
 .zf .seg button[aria-pressed="true"]{background:var(--paper);color:var(--ink)}
-.zf .zs{font:700 clamp(18px,5vw,30px)/1.35 var(--f-mono);letter-spacing:-.02em;margin-top:18px}
+.zf .zs{font:700 clamp(18px,5vw,30px)/1.35 var(--f-mono);letter-spacing:0;margin-top:18px}
 .zf .zs .flip.to .fl .fb{color:#F08A7E}
 .zf .zs .flip:not(.to) .fl .fa{color:#E9C98D}
 .zf p{margin:12px 0 0;color:#d9ccb6;font-size:16px;min-height:3em}
@@ -380,7 +392,7 @@ html.gs .track{animation:none}
 .vq{background:var(--card);border:1.5px solid var(--ink);padding:16px;position:relative;transition:box-shadow .2s,translate .2s}
 .vq:hover{box-shadow:var(--sh-2);translate:0 -2px}
 .vq .vn{font:700 12px/1 var(--f-mono);color:var(--red)}
-.vq .vs{font:600 clamp(17px,4.6vw,22px)/1.4 var(--f-mono);margin:8px 0 12px;letter-spacing:-.02em}
+.vq .vs{font:600 clamp(17px,4.6vw,22px)/1.4 var(--f-mono);margin:8px 0 12px;letter-spacing:0}
 .vq .vs u{text-decoration:none;display:inline-block;min-width:4.6em;border-bottom:2.5px solid var(--ink);text-align:center;color:var(--red)}
 .vq .vo{display:flex;flex-wrap:wrap;gap:8px}
 .vq .vo button{min-height:46px;padding:0 16px;border:1.5px solid var(--ink);background:#fff;border-radius:3px;font:700 15px/1 var(--f-mono);transition:background .2s,color .2s,translate .2s}
@@ -413,7 +425,7 @@ html.gs .track{animation:none}
 .qbar i{flex:1;height:6px;background:#4a3d31;transition:background .3s}
 .qbar i.ok{background:#8DBF7A}.qbar i.bad{background:var(--red-2)}.qbar i.cur{background:var(--paper)}
 .qn{font:600 12px/1 var(--f-mono);color:#a99a83;margin-top:18px}
-.qq{font:700 clamp(21px,5.6vw,32px)/1.3 var(--f-mono);margin:10px 0 18px;letter-spacing:-.02em}
+.qq{font:700 clamp(21px,5.6vw,32px)/1.3 var(--f-mono);margin:10px 0 18px;letter-spacing:0}
 .qq u{text-decoration:none;display:inline-block;min-width:2.6em;border-bottom:3px solid var(--red-2);text-align:center;color:#F08A7E}
 .qo{display:grid;gap:8px}
 @media (min-width:600px){.qo{grid-template-columns:repeat(3,1fr)}}
@@ -427,7 +439,7 @@ html.gs .track{animation:none}
 .qnext{margin-top:16px}
 .quiz .btn{background:var(--paper);color:var(--ink);border-color:var(--paper)}
 .quiz .btn.ghost{background:transparent;color:var(--paper)}
-.qres .score{font:700 clamp(80px,24vw,150px)/.9 var(--f-mono);letter-spacing:-.06em;color:#F08A7E;display:flex;align-items:center;gap:14px}
+.qres .score{font:700 clamp(80px,24vw,150px)/.9 var(--f-mono);letter-spacing:0;color:#F08A7E;display:flex;align-items:center;gap:14px}
 .qres .score .ic{font-size:.45em}
 .conf{position:absolute;width:10px;height:14px;left:50%;top:40%;pointer-events:none}
 
@@ -438,7 +450,7 @@ html.gs .track{animation:none}
 .cr:last-child{border-bottom:0}
 .cr .ic{font-size:22px;grid-row:span 2;margin-top:2px;color:var(--sepia)}
 .cr b{font:700 14px/1.2 var(--f-mono)}
-.cr span{font:500 16px/1.45 var(--f-mono);letter-spacing:-.02em}
+.cr span{font:500 16px/1.45 var(--f-mono);letter-spacing:0}
 .cr i{font-style:normal;color:var(--red);font-weight:700}
 .cheat .stamp-big{position:absolute;right:10px;top:-22px;bottom:auto;font-size:clamp(22px,6vw,40px);animation:none}
 @media (min-width:760px){.cheat .rows{grid-template-columns:1fr 1fr;column-gap:40px}.cheat{padding:30px 32px}}
@@ -450,12 +462,12 @@ html.gs .track{animation:none}
 .outro .btn{background:var(--paper);color:var(--ink);border-color:var(--paper)}
 .outro .btn.ghost{background:transparent;color:var(--paper)}
 .outro .btn.ghost:hover{background:var(--paper);color:var(--ink)}
-.outro .aph{margin-top:28px;font:700 clamp(20px,5.4vw,34px)/1.3 var(--f-mono);letter-spacing:-.03em;max-width:28ch;border-left:0;color:#F08A7E}
+.outro .aph{margin-top:28px;font:700 clamp(20px,5.4vw,34px)/1.3 var(--f-mono);letter-spacing:0;max-width:28ch;border-left:0;color:#F08A7E}
 
 .plat{padding-top:40px}
 .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}
 .num{background:var(--card);border:1.5px solid var(--ink);padding:14px 10px;text-align:center}
-.num b{display:block;font:700 clamp(24px,7vw,46px)/1 var(--f-mono);letter-spacing:-.05em;color:var(--red)}
+.num b{display:block;font:700 clamp(24px,7vw,46px)/1 var(--f-mono);letter-spacing:0;color:var(--red)}
 .num span{display:block;font:500 13px/1.3 var(--f-mono);margin-top:6px}
 .story{margin-top:28px;max-width:58ch}
 .story p{margin:0 0 10px;font-size:18px}
@@ -488,8 +500,8 @@ html.gs .track{animation:none}
 .prices{display:grid;gap:18px;margin-top:28px}
 .price{position:relative;background:var(--card);border:2px solid var(--ink);padding:22px 18px;display:flex;flex-direction:column;gap:10px;transition:translate .2s,box-shadow .2s}
 .price:hover{translate:0 -2px;box-shadow:var(--sh-3)}
-.price h3{margin:0;font:700 26px/1 var(--f-mono);letter-spacing:-.03em}
-.price .amount{font:700 clamp(38px,10vw,56px)/1 var(--f-mono);letter-spacing:-.05em}
+.price h3{margin:0;font:700 26px/1 var(--f-mono);letter-spacing:0}
+.price .amount{font:700 clamp(38px,10vw,56px)/1 var(--f-mono);letter-spacing:0}
 .price .amount s{font-size:.45em;color:var(--mute)}
 .price ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:15.5px}
 .price li{position:relative;padding-left:22px}
@@ -511,6 +523,61 @@ html.gs .track{animation:none}
 footer{position:relative;z-index:1;border-top:1.5px dashed var(--line);padding:22px 0 30px;font:500 13px/1.4 var(--f-mono);color:var(--mute)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
+/* ===== type scale (audit): every size from the scale ===== */
+.h,.h.s{font-size:var(--fs-h2);line-height:1.12;max-width:24ch}
+.title{font-size:var(--fs-display);line-height:1.04}
+.subt,.lede,.after,.vcount{font-size:var(--fs-lead);line-height:1.4}
+.lede,.copy,.tlcap,.memo,.anat .notes,.zf p,.pz p,.fine,.story{max-width:var(--read)}
+main p{max-width:var(--read)}
+h3,.card h3,.lane h3,.pz h3,.flow h3,.pain h3,.price h3{font-size:var(--fs-h3);line-height:1.15;font-weight:600}
+.flow h3 .ic,.lane h3 .ic,.pz h3 .ic{font-size:.8em}
+.tag,.meta small,.sh .no,.stop b,.zl,.zl small,.ev .pq,.card .tg,.fy em,.fno,.res,.sus .hh,.sus .plate small,.wv em,.vq .vn,.vid small,.qn,.cr b,.polaroid figcaption,footer,.seg button,.vq .vstamp{font-size:var(--fs-xs);letter-spacing:0}
+.zl small{margin-top:2px}
+.stop span,.btn,.chip,.fqq,.vq .vo button,.vid button,.sus .plate,.conj td,.conj th{font-size:var(--fs-sm)}
+.conj th{font-size:var(--fs-xs)}
+.btn.big,.meta b,.track span,.fq,.fans,.qo button,.cr span,.tlcap,.anat .notes,.zf p,.card p,.memo,.qx{font-size:var(--fs-body)}
+.brand b{font-size:var(--fs-lead)}
+.formula,.pz .row,.qq,.outro .aph,.cheat .stamp-big{font-size:var(--fs-h3);line-height:1.2}
+.lane .big,.slogan .de,.anat .sent,.zf .zs{font-size:var(--fs-lead);line-height:1.35}
+.stamp-big,.vfinal{font-size:var(--fs-h2)}
+.qres .score{font-size:var(--fs-display)}
+.lane p,.pz p{font-size:var(--fs-sm)}
+/* 11: one pair for every German example and its translation */
+.ev .de,.sh .quote,.ex .de,.vq .vs,.sus .exl b,.wv span{font-family:var(--f-mono);font-weight:600;font-size:var(--fs-body);line-height:1.4;letter-spacing:0}
+.ev small,.sh .quote small,.ex span,.vq .ru,.sus .exl,.anat-tr{font-family:var(--f-text);font-style:normal;font-weight:400;font-size:var(--fs-sm);line-height:1.5;color:var(--mute)}
+.sh.punch .quote small,.card.catch .ex span{color:#d9ccb6}
+.sus .exl{color:#d9ccb6}
+.ex span .joke,.ev small .joke{font-style:italic}
+.ex span{display:block}
+.vq .vs{max-width:34em}
+.vq .vx{font-size:var(--fs-sm)}
+.vq .vx .ru{display:block}
+/* timeline labels: above the slot on phones, 13px readable */
+@media (max-width:759px){
+  .zone{grid-template-columns:1fr;gap:8px}
+  .tl .axis{display:none}
+  .slot{min-height:0}
+}
+/* lineup: one row per suspect on phones, three across on wide screens */
+.lu{grid-template-columns:1fr}
+.sus{grid-template-columns:76px 1fr;justify-items:start;text-align:left;column-gap:14px;align-items:center}
+.sus .hh{display:none}
+.sus .sil{grid-row:span 2;justify-self:center;font-size:48px}
+.sus .plate{min-width:0;width:100%}
+.sus .exl{min-height:0}
+@media (min-width:760px){
+  .lu{grid-template-columns:repeat(3,1fr)}
+  .sus{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .sus .hh{display:block}
+  .sus .sil{grid-row:auto}
+}
+@media (min-width:1100px){.lu{grid-template-columns:repeat(3,1fr)}}
+.hx{display:flex;align-items:center;gap:10px;font-size:var(--fs-h3)}
+.hx .ic{font-size:.8em}
+.hx h3{margin:0}
+.lane .hx{margin-bottom:6px}.flow .hx{margin-bottom:14px;color:var(--ink-2)}.pz .hx{color:var(--paper)}
+.qq{line-height:1.25}
+.formula .op{font-size:var(--fs-body)}
 @media not ((hover:hover) and (pointer:fine)){
   .btn:hover,.polaroid:hover,.sh:hover,.stop:hover,.lane:hover,.num:hover,.pain>div:hover,.memo:hover,.revs img:hover,.card:hover,.vq:hover,.shot:hover,.price:hover,.formula .fx:hover,.wv:hover span,.sus:hover,.chip:hover,.vq .vo button:hover,.qo button:hover{translate:none}
   .say:hover,.vid button:hover .pb{scale:none}
@@ -601,9 +668,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
       <div class="sheet" aria-hidden="true"></div>
       <svg class="clip" viewBox="0 0 26 64" aria-hidden="true"><path d="M8 20V8a5 5 0 0 1 10 0v40a8 8 0 0 1-16 0V16"/></svg>
       <h1 class="title" aria-label="Plusquamperfekt"><span style="--i:0">P</span><span style="--i:1">l</span><span style="--i:2">u</span><span style="--i:3">s</span><span style="--i:4">q</span><span style="--i:5">u</span><span style="--i:6">a</span><span style="--i:7">m</span><span style="--i:8">p</span><span style="--i:9">e</span><span style="--i:10">r</span><span style="--i:11">f</span><span style="--i:12">e</span><span style="--i:13">k</span><span style="--i:14">t</span></h1>
-      <p class="subt">Прошлое до прошлого. Дело на 8 минут.</p>
+      <p class="subt">Прошлое до прошлого. Дело на 8 минут.</p>
       <div class="hero-row">
-        <p class="lede">Время, которое отматывает плёнку назад. Разбираем как дело в полиции: улики, свидетели, допрос. В конце ставим печать.</p>
+        <p class="lede">Время, которое отматывает плёнку назад. Разбираем как дело в полиции: улики, свидетели, допрос. В конце ставим печать.</p>
         <figure class="polaroid" aria-label="Улика: велосипед">
           <span class="tape" aria-hidden="true"></span>
           <div class="ph">
@@ -613,7 +680,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
           <figcaption>Улика А. Велосипед. Статус: weg.</figcaption>
         </figure>
       </div>
-      <div class="stamp-big" aria-hidden="true">ERLEDIGT<small>дело закрыто</small></div>
+      <div class="stamp-big" aria-hidden="true">ERLEDIGT</div>
     </div>
     <div class="meta">
       <div><small><svg class="ic"><use href="#i-folder"/></svg>Дело</small><b>B1 · Zeiten</b></div>
@@ -631,38 +698,38 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <!-- STORY -->
 <section id="story">
   <div class="wrap">
-    <h2 class="h">Как я потерял велосипед. <span class="rd">И лицо.</span></h2>
+    <h2 class="h">Как я потерял велосипед. <span class="rd">И лицо.</span></h2>
     <div class="sheets">
       <article class="sh">
-        <span class="no"><svg class="ic"><use href="#i-bike"/></svg>Лист 1 из 4</span><span class="pin" aria-hidden="true"></span>
-        <p>У меня был велосипед. Велосипед стоял у общаги в Клагенфурте. У общаги стоял Spar. В Spar я зашёл за хлебом за 1,19 €.</p>
-        <p>С хлебом за 1,19 € я вышел. Велосипеда нет.</p>
+        <span class="no"><svg class="ic"><use href="#i-bike"/></svg>Лист 1 из 4</span><span class="pin" aria-hidden="true"></span>
+        <p>У меня был велосипед. Велосипед стоял у общаги в Клагенфурте. У общаги стоял Spar. В Spar я зашёл за хлебом за 1,19 €.</p>
+        <p>С хлебом за 1,19 € я вышел. Велосипеда нет.</p>
       </article>
       <article class="sh">
-        <span class="no"><svg class="ic"><use href="#i-badge"/></svg>Лист 2 из 4</span><span class="pin" aria-hidden="true"></span>
-        <p>Иду в полицию. В полиции сидит Inspektor. Inspektor открывает протокол. Говорит, <span class="de" lang="de">erzählen Sie</span>. Я набираю воздуха. Говорю:</p>
-        <div class="quote" lang="de">Ich kam aus dem Spar. Das Fahrrad war weg. Ich habe es abgeschlossen.<small lang="ru">Я вышел из Spar. Велосипеда не было. Я закрыл его на замок.</small></div>
+        <span class="no"><svg class="ic"><use href="#i-badge"/></svg>Лист 2 из 4</span><span class="pin" aria-hidden="true"></span>
+        <p>Иду в полицию. В полиции сидит Inspektor. Inspektor открывает протокол. Говорит, <span class="de" lang="de">erzählen Sie</span>. Я набираю воздуха. Говорю:</p>
+        <div class="quote" lang="de">Ich kam aus dem Spar. Das Fahrrad war weg. Ich habe es abgeschlossen.<small lang="ru">Я вышел из Spar. Велосипеда не было. Я закрыл его на замок.</small></div>
       </article>
       <article class="sh">
-        <span class="no"><svg class="ic"><use href="#i-pen"/></svg>Лист 3 из 4</span><span class="pin" aria-hidden="true"></span>
-        <p>Inspektor перестаёт печатать. Смотрит на меня как на главного подозреваемого.</p>
+        <span class="no"><svg class="ic"><use href="#i-pen"/></svg>Лист 3 из 4</span><span class="pin" aria-hidden="true"></span>
+        <p>Inspektor перестаёт печатать. Смотрит на меня как на главного подозреваемого.</p>
         <p>Говорит, <span class="de" lang="de">Sie haben es abgeschlossen, als es schon weg war?</span> Говорю, <span class="de" lang="de">nein</span>. Говорит, <span class="de" lang="de">also doch?</span> Говорю, <span class="de" lang="de">ja</span>. То есть <span class="de" lang="de">nein</span>.</p>
-        <p>Inspektor что-то печатает. Я боюсь спросить что.</p>
+        <p>Inspektor что-то печатает. Я боюсь спросить что.</p>
       </article>
       <article class="sh punch">
-        <span class="no"><svg class="ic"><use href="#i-bulb"/></svg>Лист 4 из 4</span><span class="pin" aria-hidden="true"></span>
+        <span class="no"><svg class="ic"><use href="#i-bulb"/></svg>Лист 4 из 4</span><span class="pin" aria-hidden="true"></span>
         <p>Мне нужно было одно слово. <span class="de">hatte</span>.</p>
-        <div class="quote" lang="de">Ich hatte es abgeschlossen.<small lang="ru">Я его закрыл. Раньше. До всего этого цирка.</small></div>
-        <p>Велосипед так и не нашли. Хлеб за 1,19 € я съел прямо в полиции.</p>
+        <div class="quote" lang="de">Ich hatte es abgeschlossen.<small lang="ru">Я его закрыл. Раньше. До всего этого цирка.</small></div>
+        <p>Велосипед так и не нашли. Хлеб за 1,19 € я съел прямо в полиции.</p>
       </article>
     </div>
-    <p class="after rv">Потратил вечер в полиции. Расскажу, чтобы вы свой вечер не тратили.</p>
+    <p class="after rv">Потратил вечер в полиции. Расскажу, чтобы вы свой вечер не тратили.</p>
   </div>
 </section>
 
 <div class="band-wrap" aria-hidden="true"><div class="band"><div class="track">
-  <span>Vorvergangenheit <svg class="ic"><use href="#i-rewind"/></svg> hatte + Partizip II <svg class="ic"><use href="#i-finger"/></svg> war + Partizip II <svg class="ic"><use href="#i-lens"/></svg> nachdem <svg class="ic"><use href="#i-stamp"/></svg> прошлое до прошлого <svg class="ic"><use href="#i-rewind"/></svg></span>
-  <span>Vorvergangenheit <svg class="ic"><use href="#i-rewind"/></svg> hatte + Partizip II <svg class="ic"><use href="#i-finger"/></svg> war + Partizip II <svg class="ic"><use href="#i-lens"/></svg> nachdem <svg class="ic"><use href="#i-stamp"/></svg> прошлое до прошлого <svg class="ic"><use href="#i-rewind"/></svg></span>
+  <span>Vorvergangenheit <svg class="ic"><use href="#i-rewind"/></svg> hatte + Partizip II <svg class="ic"><use href="#i-finger"/></svg> war + Partizip II <svg class="ic"><use href="#i-lens"/></svg> nachdem <svg class="ic"><use href="#i-stamp"/></svg> прошлое до прошлого <svg class="ic"><use href="#i-rewind"/></svg></span>
+  <span>Vorvergangenheit <svg class="ic"><use href="#i-rewind"/></svg> hatte + Partizip II <svg class="ic"><use href="#i-finger"/></svg> war + Partizip II <svg class="ic"><use href="#i-lens"/></svg> nachdem <svg class="ic"><use href="#i-stamp"/></svg> прошлое до прошлого <svg class="ic"><use href="#i-rewind"/></svg></span>
 </div></div></div>
 
 <!-- ROUTE -->
@@ -687,12 +754,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <section id="core">
   <div class="wrap">
     <h2 class="h">Прошлое, которое было <span class="rd">ещё раньше</span></h2>
-    <p class="lede rv">Два события в прошлом. Одно случилось раньше. Раннее надевает hatte или war. Позднее остаётся в обычном прошедшем.</p>
+    <p class="lede rv">Два события в прошлом. Одно случилось раньше. Раннее надевает hatte или war. Позднее остаётся в обычном прошедшем.</p>
 
     <div class="tl rv" id="tl">
       <div class="tl-top">
         <div class="seg" role="group" aria-label="Режим линии времени">
-          <button type="button" data-tl="told" aria-pressed="true"><svg class="ic"><use href="#i-msg"/></svg>Как я рассказал</button>
+          <button type="button" data-tl="told" aria-pressed="true"><svg class="ic"><use href="#i-msg"/></svg>Как я рассказал</button>
           <button type="button" data-tl="real" aria-pressed="false"><svg class="ic"><use href="#i-swap"/></svg>Как было</button>
         </div>
       </div>
@@ -700,16 +767,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
         <span class="axis" aria-hidden="true"></span>
         <div class="zone z1"><div class="zl">раньше<small>Plusquamperfekt</small></div><div class="slot" id="s1"></div></div>
         <div class="zone z2"><div class="zl">потом<small>Präteritum</small></div><div class="slot" id="s2"></div></div>
-        <div class="zone z3"><div class="zl">сейчас<small>Präsens</small></div><div class="slot"><div class="ev now"><span class="de" lang="de"><svg class="ic"><use href="#i-badge"/></svg>Ich erzähle es dem Inspektor.</span><small>Я рассказываю это инспектору.</small></div></div></div>
+        <div class="zone z3"><div class="zl">сейчас<small>Präsens</small></div><div class="slot"><div class="ev now"><span class="de" lang="de"><svg class="ic"><use href="#i-badge"/></svg>Ich erzähle es dem Inspektor.</span><small>Я рассказываю это инспектору.</small></div></div></div>
       </div>
       <div hidden>
-        <div class="ev a" id="evA"><span class="pq">PQP</span><span class="de" lang="de">Ich <span class="flip" id="fA" data-from="habe" data-to="hatte"></span> es abgeschlossen.</span><small>Я закрыл его на замок.</small></div>
-        <div class="ev b" id="evB"><span class="de" lang="de">Das Fahrrad war weg.</span><small>Велосипеда не было.</small></div>
+        <div class="ev a" id="evA"><span class="pq">PQP</span><span class="de" lang="de">Ich <span class="flip" id="fA" data-from="habe" data-to="hatte"></span> es abgeschlossen.</span><small>Я закрыл его на замок.</small></div>
+        <div class="ev b" id="evB"><span class="de" lang="de">Das Fahrrad war weg.</span><small>Велосипеда не было.</small></div>
       </div>
       <p class="tlcap" id="tlcap"></p>
     </div>
 
-    <div class="memo rv"><svg class="ic"><use href="#i-bulb"/></svg><p><b>Запоминалка.</b> Präteritum рассказывает историю. Plusquamperfekt это флешбэк. Как в детективе, когда плёнку отматывают назад и показывают, что было до.</p></div>
+    <div class="memo rv"><svg class="ic"><use href="#i-bulb"/></svg><p><b>Запоминалка.</b> Präteritum рассказывает историю. Plusquamperfekt это флешбэк. Как в детективе, когда плёнку отматывают назад и показывают, что было до.</p></div>
   </div>
 </section>
 
@@ -717,13 +784,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <section id="formel">
   <div class="wrap">
     <h2 class="h">Формула: <span class="sp">hatte / war</span> + Partizip II</h2>
-    <p class="lede rv">Тот же Perfekt. Только вспомогательный глагол уехал в прошлое. habe стал hatte. bin стал war.</p>
+    <p class="lede rv">Тот же Perfekt. Только вспомогательный глагол уехал в прошлое. habe стал hatte. bin стал war.</p>
     <div class="formula rv" aria-label="hatte или war плюс Partizip II">
       <span class="fx">hatte</span><span class="op">или</span><span class="fx r">war</span><span class="op">+</span><span class="fx">Partizip II</span>
     </div>
     <div class="lanes" id="lanes">
-      <div class="lane rv"><h3><svg class="ic"><use href="#i-box"/></svg>С haben</h3><div class="big" lang="de">Ich <span class="flip lflip" data-from="habe" data-to="hatte"></span> gemacht.</div><p>Я сделал. В обеих версиях. Перевод один, порядок событий разный.</p></div>
-      <div class="lane rv"><h3><svg class="ic"><use href="#i-move"/></svg>С sein</h3><div class="big" lang="de">Ich <span class="flip lflip" data-from="bin" data-to="war"></span> gefahren.</div><p>Я поехал. Perfekt говорит просто “было”. Plusquamperfekt говорит “было ещё до того”.</p></div>
+      <div class="lane rv"><div class="hx"><svg class="ic"><use href="#i-box"/></svg><h3>С haben</h3></div><div class="big" lang="de">Ich <span class="flip lflip" data-from="habe" data-to="hatte"></span> gemacht.</div><p>Я сделал. В обеих версиях. Перевод один, порядок событий разный.</p></div>
+      <div class="lane rv"><div class="hx"><svg class="ic"><use href="#i-move"/></svg><h3>С sein</h3></div><div class="big" lang="de">Ich <span class="flip lflip" data-from="bin" data-to="war"></span> gefahren.</div><p>Я поехал. Perfekt говорит просто “было”. Plusquamperfekt говорит “было ещё до того”.</p></div>
     </div>
 
     <table class="conj rv" aria-label="Спряжение hatte и war">
@@ -739,7 +806,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     </table>
 
     <div class="pz rv" id="pz">
-      <h3><svg class="ic"><use href="#i-finger"/></svg>Partizip II: снимаем отпечатки</h3>
+      <div class="hx"><svg class="ic"><use href="#i-finger"/></svg><h3>Partizip II: снимаем отпечатки</h3></div>
       <div class="row" lang="de"><span class="inf" id="pzInf">machen</span><span class="arr"><svg class="ic"><use href="#i-right"/></svg></span><span class="res" id="pzRes"><u>ge</u>mach<i>t</i></span></div>
       <p id="pzNote">Обычный глагол. ge спереди, t сзади.</p>
       <div class="dots" id="pzDots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
@@ -751,30 +818,30 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <section id="wahl">
   <div class="wrap">
     <h2 class="h">hatte или war? Решает <span class="rd">движение</span></h2>
-    <p class="lede rv">Правило то же, что в Perfekt. Кто там брал sein, тут берёт war. Остальные берут hatte.</p>
+    <p class="lede rv">Правило то же, что в Perfekt. Кто там брал sein, тут берёт war. Остальные берут hatte.</p>
 
     <div class="flow rv" id="flowW" data-flow='[{"t":"Er ___ nach Wien gefahren.","hit":0,"a":"war gefahren"},{"t":"Sie ___ schon eingeschlafen.","hit":1,"a":"war eingeschlafen"},{"t":"Was ___ passiert?","hit":2,"a":"war passiert"},{"t":"Ich ___ das Fahrrad abgeschlossen.","hit":3,"a":"hatte abgeschlossen"},{"t":"Er ___ sich schon geduscht.","hit":3,"a":"hatte sich geduscht"},{"t":"Wir ___ fünf Stunden gearbeitet.","hit":3,"a":"hatten gearbeitet"}]'>
-      <h3><svg class="ic"><use href="#i-lens"/></svg>Фраза на экспертизе</h3>
+      <div class="hx"><svg class="ic"><use href="#i-lens"/></svg><h3>Фраза на экспертизе</h3></div>
       <div class="fchip"><span class="fq" lang="de">Er ___ nach Wien gefahren.</span><span class="fans" lang="de"></span></div>
-      <div class="fn"><div class="fqq"><svg class="ic"><use href="#i-move"/></svg>Движение из точки А в точку Б? fahren, gehen, kommen, fliegen</div><div class="fy"><em>да</em><span class="res">war</span></div></div>
+      <div class="fn"><div class="fqq"><svg class="ic"><use href="#i-move"/></svg>Движение из точки А в точку Б? fahren, gehen, kommen, fliegen</div><div class="fy"><em>да</em><span class="res">war</span></div></div>
       <div class="fno">нет</div>
       <div class="fn"><div class="fqq"><svg class="ic"><use href="#i-change"/></svg>Смена состояния? werden, einschlafen, aufwachen, sterben</div><div class="fy"><em>да</em><span class="res">war</span></div></div>
       <div class="fno">нет</div>
-      <div class="fn"><div class="fqq"><svg class="ic"><use href="#i-finger"/></svg>sein, bleiben или подозреваемый из списка ниже?</div><div class="fy"><em>да</em><span class="res">war</span></div></div>
+      <div class="fn"><div class="fqq"><svg class="ic"><use href="#i-finger"/></svg>sein, bleiben или подозреваемый из списка ниже?</div><div class="fy"><em>да</em><span class="res">war</span></div></div>
       <div class="fno">нет</div>
       <div class="fn else"><span class="res h">hatte. Все остальные</span></div>
     </div>
 
     <div class="evid">
-      <article class="card rv"><span class="tg h">hatte</span><div class="top"><span class="ci"><svg class="ic"><use href="#i-box"/></svg></span><h3>Есть прямой объект</h3></div><p>Глагол что-то делает с чем-то. Akkusativ без предлога.</p><div class="ex"><button class="say" data-say="Als ich kam, hatte Otto schon ein Brötchen gegessen." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Als ich kam, hatte Otto schon ein Brötchen gegessen.</b><span>Когда я пришёл, Отто уже съел булочку. <span class="joke">(Булочка не выжила.)</span></span></div></div></article>
-      <article class="card rv"><span class="tg h">hatte</span><div class="top"><span class="ci"><svg class="ic"><use href="#i-self"/></svg></span><h3>Возвратные с sich</h3></div><p>Делаешь что-то с самим собой.</p><div class="ex"><button class="say" data-say="Als ich kam, hatte sich Otto gerade geduscht." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Als ich kam, hatte sich Otto gerade geduscht.</b><span>Когда я пришёл, Отто как раз принял душ.</span></div></div></article>
-      <article class="card rv"><span class="tg h">hatte</span><div class="top"><span class="ci"><svg class="ic"><use href="#i-hourglass"/></svg></span><h3>Длится на месте</h3></div><p>arbeiten, leben, schlafen. Время идёт, ты никуда не идёшь.</p><div class="ex"><button class="say" data-say="Als ich kam, hatte Otto schon fünf Stunden gearbeitet." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Als ich kam, hatte Otto schon fünf Stunden gearbeitet.</b><span>Когда я пришёл, Отто уже пять часов работал. <span class="joke">(Отто, иди домой.)</span></span></div></div></article>
-      <article class="card rv"><span class="tg h">hatte</span><div class="top"><span class="ci"><svg class="ic"><use href="#i-startstop"/></svg></span><h3>Начало и конец</h3></div><p>anfangen, beginnen, aufhören.</p><div class="ex"><button class="say" data-say="Als wir ankamen, hatte der Film schon angefangen." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Als wir ankamen, hatte der Film schon angefangen.</b><span>Когда мы пришли, фильм уже начался.</span></div></div></article>
-      <article class="card rv"><span class="tg h">hatte</span><div class="top"><span class="ci"><svg class="ic"><use href="#i-key"/></svg></span><h3>Сам haben</h3></div><p>hatte + gehabt. Звучит смешно, работает железно.</p><div class="ex"><button class="say" data-say="Vor dem Umzug hatte ich nie ein eigenes Zimmer gehabt." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Vor dem Umzug hatte ich nie ein eigenes Zimmer gehabt.</b><span>До переезда у меня никогда не было своей комнаты. <span class="joke">(Общага не считается.)</span></span></div></div></article>
-      <article class="card rv"><span class="tg w">war</span><div class="top"><span class="ci"><svg class="ic"><use href="#i-move"/></svg></span><h3>Движение</h3></div><p>fahren, gehen, reisen, aufstehen. Был тут, стал там.</p><div class="ex"><button class="say" data-say="Als ich anrief, war Otto schon nach Wien gefahren." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Als ich anrief, war Otto schon nach Wien gefahren.</b><span>Когда я позвонил, Отто уже уехал в Вену.</span></div></div></article>
-      <article class="card rv"><span class="tg w">war</span><div class="top"><span class="ci"><svg class="ic"><use href="#i-change"/></svg></span><h3>Смена состояния</h3></div><p>werden, einschlafen, aufwachen, sterben. Был один, стал другой.</p><div class="ex"><button class="say" data-say="Als ich nach Hause kam, war mein Mitbewohner schon eingeschlafen." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Als ich nach Hause kam, war mein Mitbewohner schon eingeschlafen.</b><span>Когда я пришёл домой, сосед уже уснул.</span></div></div></article>
-      <article class="card rv"><span class="tg w">war</span><div class="top"><span class="ci"><svg class="ic"><use href="#i-be"/></svg></span><h3>Сам sein</h3></div><p>war + gewesen. Всегда. Без обсуждений.</p><div class="ex"><button class="say" data-say="Vor 2023 war ich noch nie in Österreich gewesen." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Vor 2023 war ich noch nie in Österreich gewesen.</b><span>До 2023 года я ни разу не был в Австрии.</span></div></div></article>
-      <article class="card catch rv"><span class="tg w" style="background:var(--drawer)">hatte</span><div class="top"><span class="ci"><svg class="ic"><use href="#i-car"/></svg></span><h3>Подвох</h3></div><p>Глагол движения с прямым объектом берёт hatte. Машину ведёшь ты, значит есть объект.</p><div class="ex"><button class="say" data-say="Ich hatte das Auto schon in die Garage gefahren." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Ich hatte das Auto schon in die Garage gefahren.</b><span>Я уже загнал машину в гараж.</span></div></div></article>
+      <article class="card rv"><span class="tg h">hatte</span><div class="top"><span class="ci"><svg class="ic"><use href="#i-box"/></svg></span><h3>Есть прямой объект</h3></div><p>Глагол что-то делает с чем-то. Akkusativ без предлога.</p><div class="ex"><button class="say" data-say="Als ich kam, hatte Otto schon ein Brötchen gegessen." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Als ich kam, hatte Otto schon ein Brötchen gegessen.</b><span>Когда я пришёл, Отто уже съел булочку. <span class="joke">(Булочка не выжила.)</span></span></div></div></article>
+      <article class="card rv"><span class="tg h">hatte</span><div class="top"><span class="ci"><svg class="ic"><use href="#i-self"/></svg></span><h3>Возвратные с sich</h3></div><p>Делаешь что-то с самим собой.</p><div class="ex"><button class="say" data-say="Als ich kam, hatte sich Otto gerade geduscht." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Als ich kam, hatte sich Otto gerade geduscht.</b><span>Когда я пришёл, Отто как раз принял душ.</span></div></div></article>
+      <article class="card rv"><span class="tg h">hatte</span><div class="top"><span class="ci"><svg class="ic"><use href="#i-hourglass"/></svg></span><h3>Длится на месте</h3></div><p>arbeiten, leben, schlafen. Время идёт, ты никуда не идёшь.</p><div class="ex"><button class="say" data-say="Als ich kam, hatte Otto schon fünf Stunden gearbeitet." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Als ich kam, hatte Otto schon fünf Stunden gearbeitet.</b><span>Когда я пришёл, Отто уже пять часов работал. <span class="joke">(Отто, иди домой.)</span></span></div></div></article>
+      <article class="card rv"><span class="tg h">hatte</span><div class="top"><span class="ci"><svg class="ic"><use href="#i-startstop"/></svg></span><h3>Начало и конец</h3></div><p>anfangen, beginnen, aufhören.</p><div class="ex"><button class="say" data-say="Als wir ankamen, hatte der Film schon angefangen." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Als wir ankamen, hatte der Film schon angefangen.</b><span>Когда мы пришли, фильм уже начался.</span></div></div></article>
+      <article class="card rv"><span class="tg h">hatte</span><div class="top"><span class="ci"><svg class="ic"><use href="#i-key"/></svg></span><h3>Сам haben</h3></div><p>hatte + gehabt. Звучит смешно, работает железно.</p><div class="ex"><button class="say" data-say="Vor dem Umzug hatte ich nie ein eigenes Zimmer gehabt." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Vor dem Umzug hatte ich nie ein eigenes Zimmer gehabt.</b><span>До переезда у меня никогда не было своей комнаты. <span class="joke">(Общага не считается.)</span></span></div></div></article>
+      <article class="card rv"><span class="tg w">war</span><div class="top"><span class="ci"><svg class="ic"><use href="#i-move"/></svg></span><h3>Движение</h3></div><p>fahren, gehen, reisen, aufstehen. Был тут, стал там.</p><div class="ex"><button class="say" data-say="Als ich anrief, war Otto schon nach Wien gefahren." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Als ich anrief, war Otto schon nach Wien gefahren.</b><span>Когда я позвонил, Отто уже уехал в Вену.</span></div></div></article>
+      <article class="card rv"><span class="tg w">war</span><div class="top"><span class="ci"><svg class="ic"><use href="#i-change"/></svg></span><h3>Смена состояния</h3></div><p>werden, einschlafen, aufwachen, sterben. Был один, стал другой.</p><div class="ex"><button class="say" data-say="Als ich nach Hause kam, war mein Mitbewohner schon eingeschlafen." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Als ich nach Hause kam, war mein Mitbewohner schon eingeschlafen.</b><span>Когда я пришёл домой, сосед уже уснул.</span></div></div></article>
+      <article class="card rv"><span class="tg w">war</span><div class="top"><span class="ci"><svg class="ic"><use href="#i-be"/></svg></span><h3>Сам sein</h3></div><p>war + gewesen. Всегда. Без обсуждений.</p><div class="ex"><button class="say" data-say="Vor 2023 war ich noch nie in Österreich gewesen." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Vor 2023 war ich noch nie in Österreich gewesen.</b><span>До 2023 года я ни разу не был в Австрии.</span></div></div></article>
+      <article class="card catch rv"><span class="tg w" style="background:var(--drawer)">hatte</span><div class="top"><span class="ci"><svg class="ic"><use href="#i-car"/></svg></span><h3>Подвох</h3></div><p>Глагол движения с прямым объектом берёт hatte. Машину ведёшь ты, значит есть объект.</p><div class="ex"><button class="say" data-say="Ich hatte das Auto schon in die Garage gefahren." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Ich hatte das Auto schon in die Garage gefahren.</b><span>Я уже загнал машину в гараж.</span></div></div></article>
     </div>
 
     <div class="slogan rv"><b class="de" lang="de">Wenn Bewegung oder Veränderung, dann war. Sonst hatte.</b><span>Движение или перемена → war. Всё остальное → hatte. Повесь над столом.</span></div>
@@ -784,16 +851,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <!-- LINEUP -->
 <section id="lineup">
   <div class="wrap">
-    <h2 class="h">Подозреваемые: стоят на месте, а берут <span class="sp">war</span></h2>
-    <p class="lede rv">Какого хрена bleiben с war? Ты же стоишь на месте. Логики нет. Это шесть исключений. Их запоминаешь в лицо. Нажми на любого.</p>
+    <h2 class="h">Подозреваемые: стоят на месте, а берут <span class="sp">war</span></h2>
+    <p class="lede rv">Какого хрена bleiben с war? Ты же стоишь на месте. Логики нет. Это шесть исключений. Их запоминаешь в лицо. Нажми на любого.</p>
     <div class="lineup rv">
       <div class="lu" id="lu">
-        <button type="button" class="sus" data-say="Er war zu Hause geblieben."><span class="hh">190</span><span class="sil"><svg class="ic"><use href="#i-anchor"/></svg></span><span class="plate"><small>01 · bleiben</small>war geblieben</span><span class="exl"><b lang="de">Er war zu Hause geblieben.</b>Он остался дома. (Интроверт со стажем.)</span></button>
+        <button type="button" class="sus" data-say="Er war zu Hause geblieben."><span class="hh">190</span><span class="sil"><svg class="ic"><use href="#i-anchor"/></svg></span><span class="plate"><small>01 · bleiben</small>war geblieben</span><span class="exl"><b lang="de">Er war zu Hause geblieben.</b>Он остался дома. (Интроверт со стажем.)</span></button>
         <button type="button" class="sus" data-say="Was war passiert?"><span class="hh">180</span><span class="sil"><svg class="ic"><use href="#i-bolt"/></svg></span><span class="plate"><small>02 · passieren</small>war passiert</span><span class="exl"><b lang="de">Was war passiert?</b>Что случилось? Любимый вопрос инспектора.</span></button>
         <button type="button" class="sus" data-say="Es war etwas Seltsames geschehen."><span class="hh">170</span><span class="sil"><svg class="ic"><use href="#i-alert"/></svg></span><span class="plate"><small>03 · geschehen</small>war geschehen</span><span class="exl"><b lang="de">Es war etwas Seltsames geschehen.</b>Случилось что-то странное.</span></button>
-        <button type="button" class="sus" data-say="Der Kuchen war mir gelungen."><span class="hh">160</span><span class="sil"><svg class="ic"><use href="#i-cake"/></svg></span><span class="plate"><small>04 · gelingen</small>war gelungen</span><span class="exl"><b lang="de">Der Kuchen war mir gelungen.</b>Пирог у меня получился. (Один раз в жизни.)</span></button>
-        <button type="button" class="sus" data-say="Wir waren dem Dieb bis zum Bahnhof gefolgt."><span class="hh">150</span><span class="sil"><svg class="ic"><use href="#i-steps"/></svg></span><span class="plate"><small>05 · folgen</small>war gefolgt</span><span class="exl"><b lang="de">Wir waren dem Dieb bis zum Bahnhof gefolgt.</b>Мы шли за вором до вокзала.</span></button>
-        <button type="button" class="sus" data-say="Ich war ihm schon einmal begegnet."><span class="hh">140</span><span class="sil"><svg class="ic"><use href="#i-meet"/></svg></span><span class="plate"><small>06 · begegnen</small>war begegnet</span><span class="exl"><b lang="de">Ich war ihm schon einmal begegnet.</b>Я уже однажды с ним сталкивался.</span></button>
+        <button type="button" class="sus" data-say="Der Kuchen war mir gelungen."><span class="hh">160</span><span class="sil"><svg class="ic"><use href="#i-cake"/></svg></span><span class="plate"><small>04 · gelingen</small>war gelungen</span><span class="exl"><b lang="de">Der Kuchen war mir gelungen.</b>Пирог у меня получился. (Один раз в жизни.)</span></button>
+        <button type="button" class="sus" data-say="Wir waren dem Dieb bis zum Bahnhof gefolgt."><span class="hh">150</span><span class="sil"><svg class="ic"><use href="#i-steps"/></svg></span><span class="plate"><small>05 · folgen</small>war gefolgt</span><span class="exl"><b lang="de">Wir waren dem Dieb bis zum Bahnhof gefolgt.</b>Мы шли за вором до вокзала.</span></button>
+        <button type="button" class="sus" data-say="Ich war ihm schon einmal begegnet."><span class="hh">140</span><span class="sil"><svg class="ic"><use href="#i-meet"/></svg></span><span class="plate"><small>06 · begegnen</small>war begegnet</span><span class="exl"><b lang="de">Ich war ihm schon einmal begegnet.</b>Я уже однажды с ним сталкивался.</span></button>
       </div>
     </div>
   </div>
@@ -803,43 +870,43 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <section id="nachdem">
   <div class="wrap">
     <h2 class="h">nachdem: <span class="rd">главный свидетель</span></h2>
-    <p class="lede rv">Plusquamperfekt почти всегда приходит с nachdem. Это значит “после того как”. В части с nachdem раннее событие. Во второй части позднее.</p>
+    <p class="lede rv">Plusquamperfekt почти всегда приходит с nachdem. Это значит “после того как”. В части с nachdem раннее событие. Во второй части позднее.</p>
 
     <div class="anat rv" id="anat">
       <div class="sent" lang="de">
         <span class="wv k"><span>Nachdem</span><em>союз</em></span>
-        <span class="wv m"><span>ich das Fahrrad</span><em>кто и что</em></span>
+        <span class="wv m"><span>ich das Fahrrad</span><em>кто и что</em></span>
         <span class="wv"><span>abgeschlossen</span><em>Partizip II</em></span>
-        <span class="wv v"><span>hatte,</span><em>в самый конец</em></span>
+        <span class="wv v"><span>hatte,</span><em>в самый конец</em></span>
         <span class="wv v"><span>ging</span><em>сразу после запятой</em></span>
         <span class="wv m"><span>ich in den Spar.</span><em>всё остальное</em></span>
         <button class="say" data-say="Nachdem ich das Fahrrad abgeschlossen hatte, ging ich in den Spar." aria-label="Послушать"><svg><use href="#spk"/></svg></button>
       </div>
-      <p style="margin:12px 0 0;color:var(--mute);font-style:italic">После того как я закрыл велосипед, я пошёл в Spar.</p>
+      <p style="margin:12px 0 0;color:var(--mute);font-style:italic">После того как я закрыл велосипед, я пошёл в Spar.</p>
       <div class="notes">
-        <div><svg class="ic"><use href="#i-right"/></svg><span><b class="mono">hatte</b> уезжает в самый конец. Чемодан на выход.</span></div>
-        <div><svg class="ic"><use href="#i-right"/></svg><span>Вторая часть начинается с глагола: <b class="mono">ging ich</b>. Первое место уже занято всей частью с nachdem.</span></div>
-        <div><svg class="ic"><use href="#i-right"/></svg><span>Пара по умолчанию: <b class="mono">Plusquamperfekt + Präteritum</b>.</span></div>
+        <div><svg class="ic"><use href="#i-right"/></svg><span><b class="mono">hatte</b> уезжает в самый конец. Чемодан на выход.</span></div>
+        <div><svg class="ic"><use href="#i-right"/></svg><span>Вторая часть начинается с глагола: <b class="mono">ging ich</b>. Первое место уже занято всей частью с nachdem.</span></div>
+        <div><svg class="ic"><use href="#i-right"/></svg><span>Пара по умолчанию: <b class="mono">Plusquamperfekt + Präteritum</b>.</span></div>
       </div>
     </div>
 
     <div class="zf rv" id="zf">
       <div class="seg" role="group" aria-label="О чём рассказываю">
-        <button type="button" data-z="past" aria-pressed="true"><svg class="ic"><use href="#i-rewind"/></svg>О прошлом</button>
-        <button type="button" data-z="now" aria-pressed="false"><svg class="ic"><use href="#i-clock"/></svg>О каждом дне</button>
+        <button type="button" data-z="past" aria-pressed="true"><svg class="ic"><use href="#i-rewind"/></svg>О прошлом</button>
+        <button type="button" data-z="now" aria-pressed="false"><svg class="ic"><use href="#i-clock"/></svg>О каждом дне</button>
       </div>
       <div class="zs" lang="de">Nachdem ich gefrühstückt <span class="flip zflip" data-from="habe" data-to="hatte"></span>, <span class="flip zflip" data-from="gehe" data-to="ging"></span> ich zur Uni. <button class="say" id="zfSay" data-say="Nachdem ich gefrühstückt hatte, ging ich zur Uni." aria-label="Послушать"><svg><use href="#spk"/></svg></button></div>
       <p id="zfCap"></p>
     </div>
 
     <div class="pairs">
-      <article class="card rv"><div class="top"><span class="ci"><svg class="ic"><use href="#i-ban"/></svg></span><h3>Не дружат</h3></div><p>Plusquamperfekt и Präsens в одной фразе. Это как сказать “я уже поел вчера, поэтому иду сейчас”.</p><div class="ex"><div><b class="de" lang="de" style="text-decoration:line-through;text-decoration-color:var(--red)">Nachdem ich gefrühstückt hatte, gehe ich zur Uni.</b><span>В разговоре во второй части иногда звучит Perfekt. В письме норма Präteritum.</span></div></div></article>
-      <article class="card rv"><div class="top"><span class="ci"><svg class="ic"><use href="#i-signal"/></svg></span><h3>bevor: зеркало nachdem</h3></div><p>С nachdem Plusquamperfekt внутри. С bevor снаружи, в главной части.</p><div class="ex"><button class="say" data-say="Bevor ich nach Österreich kam, war ich noch nie im Ausland gewesen." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Bevor ich nach Österreich kam, war ich noch nie im Ausland gewesen.</b><span>До того как я приехал в Австрию, я ни разу не был за границей.</span></div></div></article>
-      <article class="card rv"><div class="top"><span class="ci"><svg class="ic"><use href="#i-meet"/></svg></span><h3>Отто и бабушка</h3></div><p>Сначала рассказал. Потом получил подарок.</p><div class="ex"><button class="say" data-say="Nachdem Otto seiner Oma von seiner Reise erzählt hatte, schenkte sie ihm ein Buch." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Nachdem Otto seiner Oma von seiner Reise erzählt hatte, schenkte sie ihm ein Buch.</b><span>После того как Отто рассказал бабушке о поездке, она подарила ему книгу. <span class="joke">(Книга про то, как меньше болтать.)</span></span></div></div></article>
-      <article class="card rv"><div class="top"><span class="ci"><svg class="ic"><use href="#i-work"/></svg></span><h3>Гости фирмы</h3></div><p>Движение в части с nachdem, значит waren.</p><div class="ex"><button class="say" data-say="Nachdem die Gäste am Flughafen angekommen waren, fuhren sie mit einem Taxi in die Firma." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Nachdem die Gäste am Flughafen angekommen waren, fuhren sie mit einem Taxi in die Firma.</b><span>После того как гости прилетели в аэропорт, они поехали на такси в фирму.</span></div></div></article>
+      <article class="card rv"><div class="top"><span class="ci"><svg class="ic"><use href="#i-ban"/></svg></span><h3>Не дружат</h3></div><p>Plusquamperfekt и Präsens в одной фразе. Это как сказать “я уже поел вчера, поэтому иду сейчас”.</p><div class="ex"><div><b class="de" lang="de" style="text-decoration:line-through;text-decoration-color:var(--red)">Nachdem ich gefrühstückt hatte, gehe ich zur Uni.</b><span>В разговоре во второй части иногда звучит Perfekt. В письме норма Präteritum.</span></div></div></article>
+      <article class="card rv"><div class="top"><span class="ci"><svg class="ic"><use href="#i-signal"/></svg></span><h3>bevor: зеркало nachdem</h3></div><p>С nachdem Plusquamperfekt внутри. С bevor снаружи, в главной части.</p><div class="ex"><button class="say" data-say="Bevor ich nach Österreich kam, war ich noch nie im Ausland gewesen." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Bevor ich nach Österreich kam, war ich noch nie im Ausland gewesen.</b><span>До того как я приехал в Австрию, я ни разу не был за границей.</span></div></div></article>
+      <article class="card rv"><div class="top"><span class="ci"><svg class="ic"><use href="#i-meet"/></svg></span><h3>Отто и бабушка</h3></div><p>Сначала рассказал. Потом получил подарок.</p><div class="ex"><button class="say" data-say="Nachdem Otto seiner Oma von seiner Reise erzählt hatte, schenkte sie ihm ein Buch." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Nachdem Otto seiner Oma von seiner Reise erzählt hatte, schenkte sie ihm ein Buch.</b><span>После того как Отто рассказал бабушке о поездке, она подарила ему книгу. <span class="joke">(Книга про то, как меньше болтать.)</span></span></div></div></article>
+      <article class="card rv"><div class="top"><span class="ci"><svg class="ic"><use href="#i-work"/></svg></span><h3>Гости фирмы</h3></div><p>Движение в части с nachdem, значит waren.</p><div class="ex"><button class="say" data-say="Nachdem die Gäste am Flughafen angekommen waren, fuhren sie mit einem Taxi in die Firma." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Nachdem die Gäste am Flughafen angekommen waren, fuhren sie mit einem Taxi in die Firma.</b><span>После того как гости прилетели в аэропорт, они поехали на такси в фирму.</span></div></div></article>
     </div>
 
-    <p class="lede rv" style="font-size:18px;margin-top:30px">Слова-сигналы. Видишь их рядом с прошлым, проверь, не нужен ли Plusquamperfekt. Нажми, чтобы услышать.</p>
+    <p class="lede rv" style="margin-top:30px">Слова-сигналы. Видишь их рядом с прошлым, проверь, не нужен ли Plusquamperfekt. Нажми, чтобы услышать.</p>
     <div class="chips" lang="de">
       <button type="button" class="chip" data-say="nachdem">nachdem</button>
       <button type="button" class="chip" data-say="als">als</button>
@@ -856,7 +923,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <section id="verhoer">
   <div class="wrap">
     <h2 class="h">Допрос: пять показаний</h2>
-    <p class="lede rv">В каждом показании дырка. Выбери, что туда встаёт. Пять верных, и дело закрыто. Ошибся, жми ещё раз. Тут не суд.</p>
+    <p class="lede rv">В каждом показании дырка. Выбери, что туда встаёт. Пять верных, и дело закрыто. Ошибся, жми ещё раз. Тут не суд.</p>
     <div class="vh" id="vh"></div>
     <div class="vbar"><span class="vcount" id="vcount">0 / 5</span><span class="vfinal" id="vfinal" aria-hidden="true">ERLEDIGT</span></div>
   </div>
@@ -866,7 +933,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <section id="video">
   <div class="wrap">
     <h2 class="h s">Видеоулика</h2>
-    <p class="lede rv">Тот же Plusquamperfekt, только голосом. Включи, если глаза уже устали от протоколов.</p>
+    <p class="lede rv">Тот же Plusquamperfekt, только голосом. Включи, если глаза уже устали от протоколов.</p>
     <div class="vid rv" id="vid">
       <button type="button" id="vidBtn" aria-label="Включить видео про Plusquamperfekt"><span class="pb"><svg class="ic"><use href="#i-play"/></svg></span>Включить видео<small>YouTube откроется прямо здесь</small></button>
     </div>
@@ -884,19 +951,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <!-- CHEAT -->
 <section id="cheat">
   <div class="wrap">
-    <h2 class="h">Итог дела на одном листе</h2>
-    <p class="lede rv">Весь гайд на одном экране. Сделай скрин.</p>
+    <h2 class="h">Итог дела на одном листе</h2>
+    <p class="lede rv">Весь гайд на одном экране. Сделай скрин.</p>
     <div class="cheat rv">
       <div class="stamp-big" aria-hidden="true">ERLEDIGT</div>
       <div class="rows">
-        <div class="cr"><svg class="ic"><use href="#i-rewind"/></svg><b>Что это</b><span>прошлое до прошлого. Флешбэк</span></div>
+        <div class="cr"><svg class="ic"><use href="#i-rewind"/></svg><b>Что это</b><span>прошлое до прошлого. Флешбэк</span></div>
         <div class="cr"><svg class="ic"><use href="#i-eq"/></svg><b>Формула</b><span><i>hatte / war</i> + Partizip II</span></div>
         <div class="cr"><svg class="ic"><use href="#i-box"/></svg><b>hatte</b><span>объект, sich, arbeiten, anfangen, haben</span></div>
         <div class="cr"><svg class="ic"><use href="#i-move"/></svg><b>war</b><span>движение, смена состояния, sein, werden</span></div>
         <div class="cr"><svg class="ic"><use href="#i-finger"/></svg><b>Подозреваемые</b><span>bleiben, passieren, geschehen, gelingen, folgen, begegnen → <i>war</i></span></div>
         <div class="cr"><svg class="ic"><use href="#i-chain"/></svg><b>nachdem</b><span>PQP внутри + Präteritum снаружи</span></div>
         <div class="cr"><svg class="ic"><use href="#i-signal"/></svg><b>bevor</b><span>Präteritum внутри + PQP снаружи</span></div>
-        <div class="cr"><svg class="ic"><use href="#i-ban"/></svg><b>Не смешивай</b><span>PQP + Präsens = <i>ошибка</i></span></div>
+        <div class="cr"><svg class="ic"><use href="#i-ban"/></svg><b>Не смешивай</b><span>PQP + Präsens = <i>ошибка</i></span></div>
         <div class="cr"><svg class="ic"><use href="#i-bulb"/></svg><b>Лозунг</b><span lang="de">Bewegung oder Veränderung → <i>war</i>. Sonst → hatte.</span></div>
       </div>
     </div>
@@ -906,10 +973,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
 <section class="outro">
   <div class="wrap">
-    <h2 class="h">Дело закрыто, велосипед так и не нашёлся</h2>
-    <p class="lede">Вернись через три дня и пройди допрос ещё раз. Повтор держит дольше новой темы.</p>
+    <h2 class="h">Дело закрыто, велосипед так и не нашёлся</h2>
+    <p class="lede">Вернись через три дня и пройди допрос ещё раз. Повтор держит дольше новой темы.</p>
     <p class="aph">Präteritum рассказывает. Plusquamperfekt отматывает назад. Кто раньше, тот hatte. Кто уехал, тот war.</p>
-    <div class="cta-row"><a class="btn big" href="#quiz"><svg class="ic"><use href="#i-redo"/></svg> К тесту</a><a class="btn ghost" href="#route"><svg class="ic"><use href="#i-list"/></svg> Опись дела</a></div>
+    <div class="cta-row"><a class="btn big" href="#quiz"><svg class="ic"><use href="#i-redo"/></svg> К тесту</a><a class="btn ghost" href="#route"><svg class="ic"><use href="#i-list"/></svg> Опись дела</a></div>
   </div>
 </section>
 
@@ -1027,7 +1094,7 @@ function pqpInit(){
   (function(){
     var tl = $('#tl'), A = $('#evA'), B = $('#evB'), s1 = $('#s1'), s2 = $('#s2'), fA = $('#fA'), cap = $('#tlcap'), mode = null, auto = null, touched = false;
     var caps = {
-      told:'<b>Так услышал Inspektor.</b> Сначала велосипед пропал. Потом я его закрыл. Гений.',
+      told:'<b>Так услышал Inspektor.</b> Сначала велосипед пропал. Потом я его закрыл. Гений.',
       real:'<b>Так было.</b> Сначала закрыл, это раньше: <b>hatte abgeschlossen</b>. Потом велосипед пропал. Два события поменялись местами.'
     };
     function setMode(m, animate){
@@ -1067,10 +1134,10 @@ function pqpInit(){
   (function(){
     var V = [
       ['machen','<u>ge</u>mach<i>t</i>','Обычный глагол. ge спереди, t сзади.'],
-      ['essen','<u>ge</u>gess<i>en</i>','Сильный глагол. ge спереди, en сзади. Корень ещё и меняется.'],
-      ['ankommen','an<u>ge</u>komm<i>en</i>','Отделяемая приставка. ge встаёт между an и корнем.'],
-      ['passieren','passier<i>t</i>','На -ieren. Никакого ge. Только t.'],
-      ['verstehen','verstand<i>en</i>','Неотделяемая приставка ver-, be-, er-. ge не нужен.']
+      ['essen','<u>ge</u>gess<i>en</i>','Сильный глагол. ge спереди, en сзади. Корень ещё и меняется.'],
+      ['ankommen','an<u>ge</u>komm<i>en</i>','Отделяемая приставка. ge встаёт между an и корнем.'],
+      ['passieren','passier<i>t</i>','На -ieren. Никакого ge. Только t.'],
+      ['verstehen','verstand<i>en</i>','Неотделяемая приставка ver-, be-, er-. ge не нужен.']
     ];
     var k = 0, t = null, inf = $('#pzInf'), res = $('#pzRes'), note = $('#pzNote'), dots = $$('#pzDots i');
     function tick(){
@@ -1114,8 +1181,8 @@ function pqpInit(){
   (function(){
     var box = $('#zf'), flips = $$('.zflip', box), cap = $('#zfCap'), sayB = $('#zfSay'), touched = false, t = null, cur = null;
     var D = {
-      past:{to:true, s:'Nachdem ich gefrühstückt hatte, ging ich zur Uni.', c:'<b>hatte + ging.</b> Рассказываю, как было вчера. Раннее в Plusquamperfekt, позднее в Präteritum.'},
-      now:{to:false, s:'Nachdem ich gefrühstückt habe, gehe ich zur Uni.', c:'<b>habe + gehe.</b> Рассказываю про каждый день. Сначала поел, потом иду. Plusquamperfekt тут не нужен.'}
+      past:{to:true, s:'Nachdem ich gefrühstückt hatte, ging ich zur Uni.', c:'<b>hatte + ging.</b> Рассказываю, как было вчера. Раннее в Plusquamperfekt, позднее в Präteritum.'},
+      now:{to:false, s:'Nachdem ich gefrühstückt habe, gehe ich zur Uni.', c:'<b>habe + gehe.</b> Рассказываю про каждый день. Сначала поел, потом иду. Plusquamperfekt тут не нужен.'}
     };
     function set(m){
       cur = m; var d = D[m];
@@ -1131,11 +1198,11 @@ function pqpInit(){
   /* ---------- interrogation (5 statements) ---------- */
   (function(){
     var Q = [
-      {s:'Als ich ankam, ___ Otto schon gegessen.', o:['hatte','war'], c:0, ru:'Когда я пришёл, Отто уже поел.', x:'essen без движения, в Perfekt с haben. Значит hatte.'},
-      {s:'Nachdem wir ins Kino ___, kauften wir Popcorn.', o:['gegangen hatten','gegangen waren'], c:1, ru:'После того как мы пришли в кино, мы купили попкорн.', x:'gehen это движение. Значит waren. И в части с nachdem вспомогательный глагол стоит последним.'},
-      {s:'Sie ___ müde geworden und wollte schlafen.', o:['hatte','war'], c:1, ru:'Она устала и хотела спать.', x:'werden это смена состояния. Была бодрая, стала уставшая. Значит war.'},
-      {s:'Nachdem ich meine Hausaufgaben ___, spielte ich Videospiele.', o:['gemacht hatte','gemacht war'], c:0, ru:'После того как я сделал домашку, я играл в видеоигры.', x:'machen с объектом, обычный глагол. Значит hatte. (Домашка сделана, совесть чиста.)'},
-      {s:'Bevor ich nach Österreich kam, ___ ich noch nie im Ausland gewesen.', o:['hatte','war'], c:1, ru:'До того как я приехал в Австрию, я ни разу не был за границей.', x:'Сам глагол sein. Всегда war + gewesen. Без обсуждений.'}
+      {s:'Als ich ankam, ___ Otto schon gegessen.', o:['hatte','war'], c:0, ru:'Когда я пришёл, Отто уже поел.', x:'essen без движения, в Perfekt с haben. Значит hatte.'},
+      {s:'Nachdem wir ins Kino ___, kauften wir Popcorn.', o:['gegangen hatten','gegangen waren'], c:1, ru:'После того как мы пришли в кино, мы купили попкорн.', x:'gehen это движение. Значит waren. И в части с nachdem вспомогательный глагол стоит последним.'},
+      {s:'Sie ___ müde geworden und wollte schlafen.', o:['hatte','war'], c:1, ru:'Она устала и хотела спать.', x:'werden это смена состояния. Была бодрая, стала уставшая. Значит war.'},
+      {s:'Nachdem ich meine Hausaufgaben ___, spielte ich Videospiele.', o:['gemacht hatte','gemacht war'], c:0, ru:'После того как я сделал домашку, я играл в видеоигры.', x:'machen с объектом, обычный глагол. Значит hatte. (Домашка сделана, совесть чиста.)'},
+      {s:'Bevor ich nach Österreich kam, ___ ich noch nie im Ausland gewesen.', o:['hatte','war'], c:1, ru:'До того как я приехал в Австрию, я ни разу не был за границей.', x:'Сам глагол sein. Всегда war + gewesen. Без обсуждений.'}
     ];
     var box = $('#vh'), cnt = $('#vcount'), fin = $('#vfinal'), solved = 0;
     box.innerHTML = Q.map(function(q, i){
@@ -1179,11 +1246,11 @@ function pqpInit(){
   /* ---------- quiz ---------- */
   var Q = [
     {q:'Als ich ankam, ___ der Zug schon abgefahren.', o:['war','hatte','ist'], c:0, x:'abfahren это движение. Поезд был тут, стал там. Значит war.'},
-    {q:'Nachdem sie gegessen ___, ging sie spazieren.', o:['hat','hatte','war'], c:1, x:'essen без движения, значит hatte. И nachdem плюс ging в прошлом требуют Plusquamperfekt.'},
-    {q:'Ich ___ mich schon angezogen, als das Taxi kam.', o:['hatte','war','habe'], c:0, x:'sich anziehen возвратный. Возвратные всегда с hatte.'},
-    {q:'Was ___ in der Nacht passiert?', o:['hatte','war','wurde'], c:1, x:'passieren из подозреваемых. Движения нет, а берёт war. Запоминаешь в лицо.'},
-    {q:'Nachdem ich die Prüfung bestanden hatte, ___ ich mit Freunden.', o:['feiere','feierte','hatte gefeiert'], c:1, x:'Часть с nachdem уже в Plusquamperfekt. Вторая часть позднее, значит Präteritum: feierte.'},
-    {q:'Bevor ich nach Wien zog, ___ ich noch nie Schnitzel gegessen.', o:['hatte','war','habe'], c:0, x:'С bevor Plusquamperfekt в главной части. essen берёт hatte. (Потом наверстал.)'}
+    {q:'Nachdem sie gegessen ___, ging sie spazieren.', o:['hat','hatte','war'], c:1, x:'essen без движения, значит hatte. И nachdem плюс ging в прошлом требуют Plusquamperfekt.'},
+    {q:'Ich ___ mich schon angezogen, als das Taxi kam.', o:['hatte','war','habe'], c:0, x:'sich anziehen возвратный. Возвратные всегда с hatte.'},
+    {q:'Was ___ in der Nacht passiert?', o:['hatte','war','wurde'], c:1, x:'passieren из подозреваемых. Движения нет, а берёт war. Запоминаешь в лицо.'},
+    {q:'Nachdem ich die Prüfung bestanden hatte, ___ ich mit Freunden.', o:['feiere','feierte','hatte gefeiert'], c:1, x:'Часть с nachdem уже в Plusquamperfekt. Вторая часть позднее, значит Präteritum: feierte.'},
+    {q:'Bevor ich nach Wien zog, ___ ich noch nie Schnitzel gegessen.', o:['hatte','war','habe'], c:0, x:'С bevor Plusquamperfekt в главной части. essen берёт hatte. (Потом наверстал.)'}
   ];
   var qz = $('#qz'), qi = 0, res = [];
   function bar(){ return '<div class="qbar">' + Q.map(function(_,i){ return '<i class="' + (res[i]===true?'ok':res[i]===false?'bad':i===qi?'cur':'') + '"></i>'; }).join('') + '</div>'; }
@@ -1192,7 +1259,7 @@ function pqpInit(){
     qz.innerHTML = bar() + '<p class="qn">Вопрос ' + (qi+1) + ' из ' + Q.length + '</p>' +
       '<p class="qq" lang="de">' + it.q.replace('___','<u id="blank">___</u>') + '</p>' +
       '<div class="qo" lang="de">' + it.o.map(function(o,i){ return '<button type="button" data-i="'+i+'">'+o+'</button>'; }).join('') + '</div>' +
-      '<div class="qx" id="qx"><svg class="ic"><use href="#i-lens"/></svg><span>Выбери вариант. Не подглядывай в итог дела.</span></div>';
+      '<div class="qx" id="qx"><svg class="ic"><use href="#i-lens"/></svg><span>Выбери вариант. Не подглядывай в итог дела.</span></div>';
     $$('.qo button', qz).forEach(function(b){ b.onclick = function(){ answer(+b.dataset.i); }; });
     if(G && !reduce) G.from($$('.qo button', qz), {y:20, scale:.9, duration:.5, ease:'back.out(2)', stagger:.06, clearProps:'transform'});
   }
@@ -1220,7 +1287,7 @@ function pqpInit(){
   }
   function done(){
     var s = res.filter(Boolean).length;
-    var msg = s===6 ? 'Шесть из шести. Дело закрыто, следователь. B1 твой.' : s>=4 ? 'Почти. Перечитай подозреваемых и блок про nachdem. Там все и сыпятся.' : 'Нормально. С первого раза дело не раскрывает никто. Глянь итог дела и попробуй ещё.';
+    var msg = s===6 ? 'Шесть из шести. Дело закрыто, следователь. B1 твой.' : s>=4 ? 'Почти. Перечитай подозреваемых и блок про nachdem. Там все и сыпятся.' : 'Нормально. С первого раза дело не раскрывает никто. Глянь итог дела и попробуй ещё.';
     var link = '<a class="btn ghost" href="#cheat">Итог дела</a>';
     qz.innerHTML = bar() + '<div class="qres"><div class="score">'+s+'/6 <svg class="ic"><use href="#i-medal"/></svg></div><p class="qq" style="margin-top:6px">'+msg+'</p>' +
       '<div class="cta-row"><button type="button" class="btn" id="again"><svg class="ic"><use href="#i-redo"/></svg> Ещё раз</button>' + link + '</div></div>';
