@@ -452,7 +452,6 @@ html.gs .track{animation:none}
 .outro .btn.ghost:hover{background:var(--paper);color:var(--ink)}
 .outro .aph{margin-top:28px;font:700 clamp(20px,5.4vw,34px)/1.3 var(--f-mono);letter-spacing:-.03em;max-width:28ch;border-left:0;color:#F08A7E}
 
-/* AD: platform */
 .plat{padding-top:40px}
 .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}
 .num{background:var(--card);border:1.5px solid var(--ink);padding:14px 10px;text-align:center}
@@ -508,15 +507,9 @@ html.gs .track{animation:none}
 .final{margin-top:56px;background:var(--ink);color:var(--paper);padding:32px 20px;border:2px solid var(--ink);box-shadow:var(--sh-3)}
 .final .h{color:var(--paper)}
 .final .lede{color:#d9ccb6}
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom,0px));transform:translateY(110%);transition:transform .35s}
-.dock.show{transform:none}
-.dock p{margin:0;font:500 13px/1.25 var(--f-mono)}
-.dock p b{display:block;font-size:20px}
-.dock .btn{background:var(--red);border-color:var(--red);min-height:46px;font-size:14px;padding:0 16px}
 
 footer{position:relative;z-index:1;border-top:1.5px dashed var(--line);padding:22px 0 30px;font:500 13px/1.4 var(--f-mono);color:var(--mute)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
-.adpad footer{padding-bottom:96px}
 
 @media not ((hover:hover) and (pointer:fine)){
   .btn:hover,.polaroid:hover,.sh:hover,.stop:hover,.lane:hover,.num:hover,.pain>div:hover,.memo:hover,.revs img:hover,.card:hover,.vq:hover,.shot:hover,.price:hover,.formula .fx:hover,.wv:hover span,.sus:hover,.chip:hover,.vq .vo button:hover,.qo button:hover{translate:none}
@@ -594,8 +587,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <header class="topbar">
   <div class="wrap">
     <a class="brand" href="#top"><img src="../media/logo.webp" alt="" width="30" height="30"><b>stellas</b></a>
-    
-    <a class="tag" href="#quiz"><svg class="ic"><use href="#i-medal"/></svg> Тест</a>
+        <a class="tag" href="#quiz"><svg class="ic"><use href="#i-medal"/></svg> Тест</a>
   </div>
   <div class="prog" id="prog"></div>
 </header>
@@ -631,8 +623,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     </div>
     <div class="cta-row">
       <a class="btn red" href="#story">Открыть дело <svg class="ic"><use href="#i-down"/></svg></a>
-      
-      <a class="btn ghost" href="#route"><svg class="ic"><use href="#i-list"/></svg> Опись дела</a>
+            <a class="btn ghost" href="#route"><svg class="ic"><use href="#i-list"/></svg> Опись дела</a>
     </div>
   </div>
 </section>
@@ -923,19 +914,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 </section>
 
 
-
 </main>
 
 <footer><div class="wrap"><span>© 2026 Stellas</span><span>Plusquamperfekt, уровень B1</span></div></footer>
-
 
 
 <script>
 function pqpInit(){
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var G = window.gsap && window.ScrollTrigger ? window.gsap : null;
-  var AD = !!document.getElementById('platform');
-  if(AD) document.body.classList.add('adpad');
   if(G){ try{ G.registerPlugin(ScrollTrigger); window.SplitText && G.registerPlugin(SplitText); window.MotionPathPlugin && G.registerPlugin(MotionPathPlugin); }catch(e){ G = null; } }
   if(G){ document.documentElement.classList.add('gs'); ScrollTrigger.config({ignoreMobileResize:true}); }
   var ST = G && window.SplitText;
@@ -1234,22 +1221,13 @@ function pqpInit(){
   function done(){
     var s = res.filter(Boolean).length;
     var msg = s===6 ? 'Шесть из шести. Дело закрыто, следователь. B1 твой.' : s>=4 ? 'Почти. Перечитай подозреваемых и блок про nachdem. Там все и сыпятся.' : 'Нормально. С первого раза дело не раскрывает никто. Глянь итог дела и попробуй ещё.';
-    var link = AD ? '<a class="btn ghost" href="#platform">Ещё 339 тем</a>' : '<a class="btn ghost" href="#cheat">Итог дела</a>';
+    var link = '<a class="btn ghost" href="#cheat">Итог дела</a>';
     qz.innerHTML = bar() + '<div class="qres"><div class="score">'+s+'/6 <svg class="ic"><use href="#i-medal"/></svg></div><p class="qq" style="margin-top:6px">'+msg+'</p>' +
       '<div class="cta-row"><button type="button" class="btn" id="again"><svg class="ic"><use href="#i-redo"/></svg> Ещё раз</button>' + link + '</div></div>';
     $('#again').onclick = function(){ qi = 0; res = []; drawQ(); };
     if(G && !reduce){ G.from('.qres .score', {scale:.3, rotation:-20, duration:1, ease:'elastic.out(1,.4)'}); burst(s*8); }
   }
   drawQ();
-
-  /* ---------- sticky dock (ad) ---------- */
-  var dock = $('#dock'), priceSec = $('.prices');
-  if(dock && priceSec && 'IntersectionObserver' in window){
-    var pastHero = false, atPrice = false;
-    function upd(){ var s = pastHero && !atPrice; dock.classList.toggle('show', s); dock.setAttribute('aria-hidden', !s); $('a', dock).tabIndex = s ? 0 : -1; }
-    new IntersectionObserver(function(es){ es.forEach(function(en){ pastHero = !en.isIntersecting && en.boundingClientRect.top < 0; upd(); }); }).observe($('.hero'));
-    new IntersectionObserver(function(es){ es.forEach(function(en){ atPrice = en.isIntersecting; upd(); }); }).observe(priceSec);
-  }
 
   if(G){ window.addEventListener('load', function(){ ScrollTrigger.refresh(); }); if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ ScrollTrigger.refresh(); }); }
 }
